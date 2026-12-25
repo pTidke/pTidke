@@ -1,0 +1,11 @@
+build/
+.venv/
+profile/target/
+profile/logs/
+profile/dbt_packages/
+*.duckdb
+__pycache__/
+node_modules/
+.pytest_cache/
+.superpowers/
+.DS_Store

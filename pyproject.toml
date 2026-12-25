@@ -1,0 +1,20 @@
+[project]
+name = "profile-pipeline"
+version = "0.1.0"
+description = "Generates this GitHub profile README from a tested data pipeline"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dbt-duckdb>=1.9",
+    "fonttools>=4.50",
+    "uharfbuzz>=0.45",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

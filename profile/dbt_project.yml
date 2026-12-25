@@ -1,0 +1,28 @@
+name: profile
+version: "1.0.0"
+config-version: 2
+profile: profile
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+# Both are passed in by pipeline/transform.py. `now` stands in for the clock
+# everywhere, so the same inputs always build the same tables.
+vars:
+  bronze_dir: "../data/bronze"
+  now: "2026-01-01T00:00:00Z"
+
+models:
+  profile:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+      +contract:
+        enforced: true

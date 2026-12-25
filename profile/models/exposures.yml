@@ -1,0 +1,24 @@
+version: 2
+
+exposures:
+  - name: github_profile_readme
+    label: README.md
+    type: application
+    maturity: high
+    url: https://github.com/pTidke
+    description: >
+      The profile page itself. pipeline/render reads the gold tables and draws
+      every pane on the page from them.
+    owner:
+      name: Prajwal Tidke
+    depends_on:
+      - ref('mart_about')
+      - ref('mart_about_rows')
+      - ref('mart_headline_facts')
+      - ref('mart_experience')
+      - ref('mart_projects')
+      - ref('mart_skills')
+      - ref('mart_certificates')
+      - ref('mart_activity_grid')
+      - ref('mart_activity_summary')
+      - ref('mart_language_mix')

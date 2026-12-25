@@ -1,0 +1,7 @@
+profile:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('PROFILE_DUCKDB_PATH', '../build/profile.duckdb') }}"
+      threads: 1

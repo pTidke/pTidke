@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: github
+    description: Raw responses from GitHub's GraphQL API, written by pipeline/ingest_github.py.
+    meta:
+      external_location: "read_json_objects('{{ var('bronze_dir') }}/github/{identifier}.json')"
+    tables:
+      - name: contributions
+        description: The contribution calendar for the last twelve months.
+      - name: repos
+        description: Public repositories with the owner's own commits from the last 28 days, one object per page.
+      - name: meta
+        identifier: _meta
+        description: When the fetch ran and for whom.
+
+  - name: portfolio
+    description: The content objects exported by the portfolio site's lib/data.ts, written by pipeline/ingest_portfolio.py.
+    meta:
+      external_location: "read_json_objects('{{ var('bronze_dir') }}/portfolio/{identifier}.json')"
+    tables:
+      - name: content
+        description: Profile, experience, projects, skills, education and certificates as the site shows them.
+      - name: meta
+        identifier: _meta
+        description: When the content was read and from which commit.

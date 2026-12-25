@@ -1,0 +1,106 @@
+"""Shared fixtures: dbt is run once per bronze variant for the whole test session."""
+
+import copy
+import json
+import shutil
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+FIXTURES = Path(__file__).parent / "fixtures"
+BRONZE = FIXTURES / "bronze"
+NOW = datetime(2026, 12, 25, 4, 30, tzinfo=timezone.utc)  # two hours after the fixtures were recorded
+
+
+def _edit(path: Path, change) -> None:
+    data = json.loads(path.read_text())
+    data = change(data) or data
+    path.write_text(json.dumps(data))
+
+
+def make_edge_bronze(target: Path) -> Path:
+    """A quiet month on GitHub and a sparse project in the portfolio.
+
+    No commits in any repo, one repo without a default branch, contributions on
+    exactly the three days before NOW's date, and a project with no metrics, no
+    links, no status and a single stack item.
+    """
+    shutil.copytree(BRONZE, target)
+
+    def quiet_repos(pages):
+        nodes = [node for page in pages for node in page["data"]["user"]["repositories"]["nodes"]]
+        for node in nodes:
+            node["defaultBranchRef"]["target"]["history"] = {"totalCount": 0, "nodes": []}
+        nodes[0]["defaultBranchRef"] = None
+
+    def three_day_streak(calendar):
+        cal = calendar["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        days = {d["date"]: d for week in cal["weeks"] for d in week["contributionDays"]}
+        today = NOW.date()
+        for offset, count in ((0, 0), (1, 2), (2, 1), (3, 5), (4, 0)):
+            date = (today - timedelta(days=offset)).isoformat()
+            if date not in days:
+                days[date] = {"date": date}
+                cal["weeks"][-1]["contributionDays"].append(days[date])
+            days[date]["contributionCount"] = count
+
+    def sparse_project(content):
+        project = copy.deepcopy(content["projects"][-1])
+        project.update(name="Sparse", file="sparse.sql", slug="sparse", id="sparse",
+                       approach="One sentence without a full stop", metrics=[], links=[], stack=["Python"])
+        project.pop("status", None)
+        content["projects"].append(project)
+
+    _edit(target / "github" / "repos.json", quiet_repos)
+    _edit(target / "github" / "contributions.json", three_day_streak)
+    _edit(target / "portfolio" / "content.json", sparse_project)
+    return target
+
+
+def make_broken_bronze(target: Path) -> Path:
+    """The portfolio renamed a field the page needs: projects' `name` became `title`."""
+    shutil.copytree(BRONZE, target)
+
+    def rename(content):
+        for project in content["projects"]:
+            project["title"] = project.pop("name")
+
+    _edit(target / "portfolio" / "content.json", rename)
+    return target
+
+
+@dataclass(frozen=True)
+class Built:
+    ok: bool
+    results: dict
+    build: Path
+    silver: Path
+    gold: Path
+
+
+def _build(bronze: Path, work: Path) -> Built:
+    from pipeline.transform import export_csv, run_dbt
+
+    ok, results = run_dbt(bronze, now=NOW, build_dir=work / "build")
+    if ok:
+        export_csv(work / "build", work / "silver", work / "gold")
+    return Built(ok, results, work / "build", work / "silver", work / "gold")
+
+
+@pytest.fixture(scope="session")
+def built(tmp_path_factory) -> Built:
+    return _build(BRONZE, tmp_path_factory.mktemp("main"))
+
+
+@pytest.fixture(scope="session")
+def built_edge(tmp_path_factory) -> Built:
+    work = tmp_path_factory.mktemp("edge")
+    return _build(make_edge_bronze(work / "bronze"), work)
+
+
+@pytest.fixture(scope="session")
+def built_broken(tmp_path_factory) -> Built:
+    work = tmp_path_factory.mktemp("broken")
+    return _build(make_broken_bronze(work / "bronze"), work)

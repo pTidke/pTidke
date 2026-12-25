@@ -128,3 +128,19 @@ def test_pane_cuts_a_file_name_that_would_run_into_the_note():
     p = pane(408, 150, file="projects/" + "very_long_project_file_name_" * 3 + ".sql", dot="d-amber",
              note="private · pre-launch", title="t")
     parse(p.render())  # no LayoutError and still valid XML
+
+
+def test_pane_cuts_a_note_that_would_run_off_the_tab():
+    p = pane(408, 150, file="projects/alpha.sql", dot="d-amber", note="private · " * 20, title="t")
+    starts = [float(x) for x in re.findall(r'translate\((-?[\d.]+)', p.render())]
+    assert min(starts) >= 12            # the file name is not pushed out of the tab
+    assert max(starts) >= 408 * 0.45    # the note keeps to the right half
+
+
+def test_spaces_take_room_but_draw_nothing():
+    c = Canvas(408, 100, "demo")
+    spaced = c.text(10, 40, "a a", font=MONO, size=12)
+    root = parse(c.render())
+    assert len(root.find(f"{SVG}defs").findall(f"{SVG}path")) == 1
+    assert len(root.findall(f".//{SVG}use")) == 2
+    assert spaced == pytest.approx(3 * measure("a", MONO, 12))

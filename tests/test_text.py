@@ -110,3 +110,36 @@ def test_glyph_path_is_svg_path_data_and_stable():
 def test_units_per_em_is_reported_for_scaling():
     assert units_per_em(SANS) == 1000
     assert units_per_em(MONO) == 1000
+
+
+def test_glyph_outlines_are_compact_whole_numbers():
+    import re
+
+    glyphs, _ = shape("Rag8&é→", SANS, 12, 600)
+    for g in glyphs:
+        path = glyph_path(g.font, g.weight, g.gid)
+        assert re.fullmatch(r"M[MmLlHhVvQqCcZz0-9 -]+", path), path
+
+
+def test_glyph_outlines_keep_the_shape_the_font_defines():
+    import uharfbuzz as hb
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.svgLib.path import parse_path
+
+    from pipeline.render.text import _font
+
+    for font, weight in ((SANS, 400), (SANS, 600), (MONO, 500)):
+        glyphs, _ = shape("Bg@%8Q&ésw", font, 10, weight)
+        for g in glyphs:
+            pen = BoundsPen(None)
+            parse_path(glyph_path(g.font, g.weight, g.gid), pen)
+            left, top, right, bottom = pen.bounds
+            extents = _font(g.font, g.weight).get_glyph_extents(g.gid)
+            want = (extents.x_bearing, -extents.y_bearing, extents.x_bearing + extents.width,
+                    -(extents.y_bearing + extents.height))
+            assert (left, top, right, bottom) == pytest.approx(want, abs=1.5)
+
+
+def test_a_space_has_no_outline():
+    glyphs, _ = shape(" ", SANS, 12)
+    assert glyph_path(glyphs[0].font, glyphs[0].weight, glyphs[0].gid) == ""

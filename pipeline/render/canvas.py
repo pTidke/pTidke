@@ -92,6 +92,8 @@ class Canvas:
             raise ValueError(f"unknown anchor: {anchor}")
         uses = []
         for g in glyphs:
+            if not T.glyph_path(g.font, g.weight, g.gid):
+                continue  # a space takes room but has nothing to draw
             scale = size / T.units_per_em(g.font)
             ref = self._glyph(g)
             pos = f' x="{n(g.x / scale)}"' if g.x else ""

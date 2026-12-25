@@ -13,8 +13,6 @@ from functools import lru_cache
 from pathlib import Path
 
 import uharfbuzz as hb
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
 
 SANS, MONO = "sans", "mono"
 ELLIPSIS = "…"
@@ -141,9 +139,80 @@ def wrap(
     return lines
 
 
+class _OutlinePen:
+    """Collects a glyph outline as compact SVG path data.
+
+    Coordinates are whole font units with y pointing down. After the first
+    move every command is relative to the last *rounded* point, so rounding
+    never adds up along the outline.
+    """
+
+    def __init__(self) -> None:
+        self.parts: list[str] = []
+        self.at = (0, 0)
+        self.start = (0, 0)
+
+    @staticmethod
+    def _point(point) -> tuple[int, int]:
+        return round(point[0]), -round(point[1])
+
+    def _emit(self, command: str, *numbers: int) -> None:
+        text = command
+        for i, number in enumerate(numbers):
+            text += ("" if i == 0 or number < 0 else " ") + str(number)
+        self.parts.append(text)
+
+    def moveTo(self, point) -> None:
+        x, y = self._point(point)
+        if self.parts:
+            self._emit("m", x - self.at[0], y - self.at[1])
+        else:
+            self._emit("M", x, y)
+        self.at = self.start = (x, y)
+
+    def lineTo(self, point) -> None:
+        x, y = self._point(point)
+        dx, dy = x - self.at[0], y - self.at[1]
+        if dy == 0:
+            self._emit("h", dx)
+        elif dx == 0:
+            self._emit("v", dy)
+        else:
+            self._emit("l", dx, dy)
+        self.at = (x, y)
+
+    def qCurveTo(self, *points) -> None:
+        # HarfBuzz gives one control point per curve; a longer run implies on-curve midpoints
+        controls, end = [self._point(point) for point in points[:-1]], self._point(points[-1])
+        for i, control in enumerate(controls):
+            if i + 1 < len(controls):
+                following = controls[i + 1]
+                target = (round((control[0] + following[0]) / 2), round((control[1] + following[1]) / 2))
+            else:
+                target = end
+            self._emit("q", control[0] - self.at[0], control[1] - self.at[1],
+                       target[0] - self.at[0], target[1] - self.at[1])
+            self.at = target
+        if not controls:
+            self.lineTo(points[-1])
+
+    def curveTo(self, first, second, end) -> None:
+        (x1, y1), (x2, y2), (x, y) = self._point(first), self._point(second), self._point(end)
+        ax, ay = self.at
+        self._emit("c", x1 - ax, y1 - ay, x2 - ax, y2 - ay, x - ax, y - ay)
+        self.at = (x, y)
+
+    def closePath(self) -> None:
+        self.parts.append("z")
+        self.at = self.start
+
+    def endPath(self) -> None:
+        pass
+
+
 @lru_cache(maxsize=None)
 def glyph_path(font: str, weight: int, gid: int) -> str:
-    """SVG path data for one glyph in font units, with y pointing down."""
-    pen = SVGPathPen(None, ntos=lambda v: f"{v:g}")
-    _font(font, weight).draw_glyph_with_pen(gid, TransformPen(pen, (1, 0, 0, -1, 0, 0)))
-    return pen.getCommands()
+    """SVG path data for one glyph in font units, with y pointing down. Empty for a glyph with no outline."""
+    pen = _OutlinePen()
+    _font(font, weight).draw_glyph_with_pen(gid, pen)
+    return "".join(pen.parts)

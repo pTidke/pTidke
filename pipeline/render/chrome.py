@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .canvas import Canvas
-from .text import MONO, measure
+from .text import MONO
 
 TAB_H, DOCK_H, PAD = 30, 28, 18
 TAB_BASELINE = 19
@@ -27,9 +27,11 @@ def pane(width: int, height: int, *, file: str, dot: str, note: str = "", lights
     c.circle(x + 3.5, TAB_H / 2, 3.5, dot)
     x += 15
 
-    note_width = measure(note, MONO, 10.5) if note else 0.0
+    note_width = 0.0
     if note:
-        c.text(width - 12, TAB_BASELINE, note, font=MONO, size=10.5, fill="ink-low", anchor="end")
+        # the note may take at most half of the tab; the file name gets the rest
+        note_width = c.text(width - 12, TAB_BASELINE, note, font=MONO, size=10.5, fill="ink-low", anchor="end",
+                            max_width=(width - x) * 0.5, ellipsis=True)
     room = width - 12 - note_width - (14 if note else 0) - x
     c.text(x, TAB_BASELINE, file, font=MONO, size=11.5, weight=500, fill="ink-muted", max_width=room, ellipsis=True)
 

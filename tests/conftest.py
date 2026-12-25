@@ -104,3 +104,30 @@ def built_edge(tmp_path_factory) -> Built:
 def built_broken(tmp_path_factory) -> Built:
     work = tmp_path_factory.mktemp("broken")
     return _build(make_broken_bronze(work / "bronze"), work)
+
+
+@pytest.fixture(scope="session")
+def gold(built) -> dict[str, list[dict]]:
+    """The gold tables built from the recorded data, as lists of string dicts."""
+    import csv
+
+    tables = {}
+    for path in sorted(built.gold.glob("*.csv")):
+        with open(path, newline="", encoding="utf-8") as handle:
+            tables[path.stem] = list(csv.DictReader(handle))
+    return tables
+
+
+@pytest.fixture(scope="session")
+def lineage(built):
+    from pipeline.transform import read_lineage
+
+    return read_lineage(built.build)
+
+
+@pytest.fixture(scope="session")
+def run_info():
+    from pipeline.transform import RunInfo
+
+    return RunInfo(run_number="142", run_at=NOW, passed=187, warned=0, errored=0, tests_passed=159,
+                   elapsed_s=1.42, portfolio_sha="bd50609130e54d2b87b8accb21a4220be7c4915f")

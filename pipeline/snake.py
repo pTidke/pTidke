@@ -17,6 +17,7 @@ from .render.chrome import TAB_H, pane
 from .render.theme import DARK, LIGHT
 
 WIDTH = 820
+ALT = "Off the clock: a snake eats the last twelve months of contributions, one square at a time."
 _SIDE, _GAP = 10, 6
 _ROOT = re.compile(r":root\{[^}]*\}")
 _OPENING = re.compile(r'<svg[^>]*\bviewBox="([^"]+)"[^>]*>')
@@ -55,10 +56,9 @@ def snake_pane(raw_svg: str) -> tuple[str, str]:
     height = box_h * width / box_w
     total = round(TAB_H + 2 * _GAP + height)
 
-    alt = "Off the clock: a snake eats the last twelve months of contributions, one square at a time."
     c = pane(WIDTH, total, file="snake.consumer", dot="d-violet", note="eats contributions · last 12 months",
-             title=alt)
+             title=ALT)
     body = snake[opening.end():snake.rindex("</svg>")]
     c.raw(f'<svg x="{_SIDE}" y="{TAB_H + _GAP}" width="{n(width)}" height="{n(height)}" '
           f'viewBox="{opening.group(1)}">{body}</svg>')
-    return c.render(), alt
+    return c.render(), ALT

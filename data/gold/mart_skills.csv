@@ -1,0 +1,7 @@
+position,domain,accent,tools,tool_count
+1,languages,blue,Python · PySpark · SQL · Scala · Java · Pandas · Bash · TypeScript,8
+2,orchestration,amber,Airflow · Spark · Kafka · Flink · Faust · dbt · AWS Glue · Hive · Hadoop,9
+3,lakehouse & storage,teal,Databricks · Snowflake · BigQuery · Delta Lake · Apache Iceberg · DuckDB · PostgreSQL · MinIO,8
+4,cloud & devops,green,AWS · Azure · GCP · Docker · Kubernetes · Terraform · GitHub Actions · CloudWatch · Grafana,9
+5,modeling & quality,blue,Medallion · Dimensional Modeling · SCD Type 1 & 2 · Data Contracts · Data Quality · PyTest · Power BI · QuickSight,8
+6,ai systems,teal,RAG · LangChain · Azure OpenAI · ChromaDB · RAGAS · LLM-as-a-Judge · MCP · Claude Code · FastAPI · SageMaker · Weights & Biases,11

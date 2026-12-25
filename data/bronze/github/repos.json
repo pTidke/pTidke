@@ -1,0 +1,1109 @@
+[
+ {
+  "data": {
+   "user": {
+    "repositories": {
+     "pageInfo": {
+      "hasNextPage": true,
+      "endCursor": "Y3Vyc29yOnYyOpK0MjAxOC0wOC0wOFQwMjozNzo1MlrODEM7GQ=="
+     },
+     "nodes": [
+      {
+       "name": "ragnaroq",
+       "url": "https://github.com/pTidke/ragnaroq",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-12-25T02:14:39Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-12-24T17:38:43Z",
+         "history": {
+          "totalCount": 12,
+          "nodes": [
+           {
+            "committedDate": "2026-12-24T17:38:43Z"
+           },
+           {
+            "committedDate": "2026-12-24T05:51:03Z"
+           },
+           {
+            "committedDate": "2026-12-23T17:21:56Z"
+           },
+           {
+            "committedDate": "2026-12-10T23:41:46Z"
+           },
+           {
+            "committedDate": "2026-12-10T07:33:30Z"
+           },
+           {
+            "committedDate": "2026-12-08T22:00:38Z"
+           },
+           {
+            "committedDate": "2026-12-08T20:45:12Z"
+           },
+           {
+            "committedDate": "2026-12-08T17:56:55Z"
+           },
+           {
+            "committedDate": "2026-12-04T13:21:29Z"
+           },
+           {
+            "committedDate": "2026-12-03T21:06:24Z"
+           },
+           {
+            "committedDate": "2026-11-29T18:41:07Z"
+           },
+           {
+            "committedDate": "2026-11-27T16:44:28Z"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "portfolio-pnt",
+       "url": "https://github.com/pTidke/portfolio-pnt",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-12-24T23:05:50Z",
+       "primaryLanguage": {
+        "name": "TypeScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-12-24T23:05:47Z",
+         "history": {
+          "totalCount": 2,
+          "nodes": [
+           {
+            "committedDate": "2026-12-24T23:05:47Z"
+           },
+           {
+            "committedDate": "2026-12-24T07:36:49Z"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "pTidke",
+       "url": "https://github.com/pTidke/pTidke",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-12-24T04:36:45Z",
+       "primaryLanguage": null,
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-11-02T06:46:06Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "iconnect-calls-releases",
+       "url": "https://github.com/pTidke/iconnect-calls-releases",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-12-20T22:29:28Z",
+       "primaryLanguage": null,
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-12-20T01:27:42Z",
+         "history": {
+          "totalCount": 1,
+          "nodes": [
+           {
+            "committedDate": "2026-12-20T01:27:42Z"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "name": "nextjs-allabouttax",
+       "url": "https://github.com/pTidke/nextjs-allabouttax",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-11-23T18:06:31Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-11-23T18:06:28Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "nextjs-lovique-studio",
+       "url": "https://github.com/pTidke/nextjs-lovique-studio",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-10-01T20:35:36Z",
+       "primaryLanguage": {
+        "name": "TypeScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-10-01T20:35:34Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "studio-lovique-studio",
+       "url": "https://github.com/pTidke/studio-lovique-studio",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-10-01T14:57:50Z",
+       "primaryLanguage": {
+        "name": "TypeScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-10-01T14:57:49Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "TensorTonic-Solutions",
+       "url": "https://github.com/pTidke/TensorTonic-Solutions",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-09-27T00:16:04Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-09-27T00:16:03Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "medi-vu-deep",
+       "url": "https://github.com/pTidke/medi-vu-deep",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-09-08T15:56:37Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-09-08T15:56:37Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "RiskPulse",
+       "url": "https://github.com/pTidke/RiskPulse",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-06-19T03:36:55Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-06-19T03:36:54Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "prajwal-portfolio",
+       "url": "https://github.com/pTidke/prajwal-portfolio",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-06-16T23:52:20Z",
+       "primaryLanguage": {
+        "name": "SCSS"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-06-16T23:52:13Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "dbt-train",
+       "url": "https://github.com/pTidke/dbt-train",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-06-16T06:58:40Z",
+       "primaryLanguage": null,
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-06-16T06:58:40Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "neetcode-submissions",
+       "url": "https://github.com/pTidke/neetcode-submissions",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-06-15T04:10:44Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-06-15T04:10:42Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "ai-supremacy-index",
+       "url": "https://github.com/pTidke/ai-supremacy-index",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-04-21T20:02:08Z",
+       "primaryLanguage": {
+        "name": "TypeScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-04-21T20:02:04Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "aisi-data-processing",
+       "url": "https://github.com/pTidke/aisi-data-processing",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-04-21T19:54:10Z",
+       "primaryLanguage": {
+        "name": "Jupyter Notebook"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-04-21T19:54:06Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "TrafficSensAI",
+       "url": "https://github.com/pTidke/TrafficSensAI",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-04-13T20:10:55Z",
+       "primaryLanguage": {
+        "name": "Jupyter Notebook"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-04-13T20:10:55Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "devpulse",
+       "url": "https://github.com/pTidke/devpulse",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-03-25T01:16:53Z",
+       "primaryLanguage": {
+        "name": "CSS"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-03-25T01:16:48Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "portfolio",
+       "url": "https://github.com/pTidke/portfolio",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-03-13T00:47:12Z",
+       "primaryLanguage": {
+        "name": "TypeScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-03-13T00:47:07Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "studio-allabouttax",
+       "url": "https://github.com/pTidke/studio-allabouttax",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2025-12-19T18:00:15Z",
+       "primaryLanguage": {
+        "name": "TypeScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2025-12-19T18:00:05Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "portfolio-backend",
+       "url": "https://github.com/pTidke/portfolio-backend",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2025-11-19T07:31:11Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2025-11-19T07:31:04Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "linc",
+       "url": "https://github.com/pTidke/linc",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2025-08-05T05:46:32Z",
+       "primaryLanguage": {
+        "name": "TypeScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2025-08-05T05:46:31Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "BDA602",
+       "url": "https://github.com/pTidke/BDA602",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2025-05-10T04:26:23Z",
+       "primaryLanguage": {
+        "name": "Jupyter Notebook"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2025-05-10T04:26:21Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "BDA-696",
+       "url": "https://github.com/pTidke/BDA-696",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2025-05-08T06:21:15Z",
+       "primaryLanguage": {
+        "name": "Jupyter Notebook"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2025-05-08T06:21:14Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "EduDB",
+       "url": "https://github.com/pTidke/EduDB",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2024-12-29T03:01:10Z",
+       "primaryLanguage": {
+        "name": "Jupyter Notebook"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2024-12-29T03:01:10Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "Medi-vu",
+       "url": "https://github.com/pTidke/Medi-vu",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2024-12-29T02:08:47Z",
+       "primaryLanguage": {
+        "name": "JavaScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2024-12-29T02:08:46Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "BDA594-ptidke",
+       "url": "https://github.com/pTidke/BDA594-ptidke",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2024-10-12T02:01:21Z",
+       "primaryLanguage": {
+        "name": "R"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2024-09-12T17:56:24Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "test-streamlit",
+       "url": "https://github.com/pTidke/test-streamlit",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2024-09-15T01:14:02Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2024-09-15T01:14:01Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "test-next",
+       "url": "https://github.com/pTidke/test-next",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2024-09-15T01:07:50Z",
+       "primaryLanguage": {
+        "name": "CSS"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2024-09-15T01:07:30Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "pTidke.github.io",
+       "url": "https://github.com/pTidke/pTidke.github.io",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2024-09-04T23:14:49Z",
+       "primaryLanguage": null,
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2024-09-04T23:14:49Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "Tkinter-Designer",
+       "url": "https://github.com/pTidke/Tkinter-Designer",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2024-01-04T05:06:36Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2024-01-04T05:06:35Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "Python",
+       "url": "https://github.com/pTidke/Python",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2023-08-09T17:42:32Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2023-08-09T07:55:30Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "Hive",
+       "url": "https://github.com/pTidke/Hive",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2023-01-24T02:47:22Z",
+       "primaryLanguage": {
+        "name": "Vue"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2020-06-02T11:10:35Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "Expenses",
+       "url": "https://github.com/pTidke/Expenses",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2020-07-24T13:04:46Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2020-07-24T13:04:27Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "ExpensesRecordApp",
+       "url": "https://github.com/pTidke/ExpensesRecordApp",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2020-07-19T19:11:34Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2020-07-19T19:11:13Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "HiveDroid",
+       "url": "https://github.com/pTidke/HiveDroid",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2020-06-11T13:24:35Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2020-06-11T13:24:18Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "plaid",
+       "url": "https://github.com/pTidke/plaid",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-09-11T04:38:43Z",
+       "primaryLanguage": {
+        "name": "Kotlin"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2019-09-04T13:12:01Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "journaldev",
+       "url": "https://github.com/pTidke/journaldev",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-09-10T11:30:51Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2019-09-10T11:30:50Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "react-dapp-boilerplate",
+       "url": "https://github.com/pTidke/react-dapp-boilerplate",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-08-29T05:31:07Z",
+       "primaryLanguage": {
+        "name": "JavaScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2019-06-13T17:14:13Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "truffle-react-redux",
+       "url": "https://github.com/pTidke/truffle-react-redux",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-08-20T04:55:21Z",
+       "primaryLanguage": {
+        "name": "JavaScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-12-06T03:29:31Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "truffle-react-demo",
+       "url": "https://github.com/pTidke/truffle-react-demo",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-08-10T10:57:22Z",
+       "primaryLanguage": {
+        "name": "JavaScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-04-26T07:40:21Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "MaterialDesignDemo",
+       "url": "https://github.com/pTidke/MaterialDesignDemo",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-07-21T15:35:54Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2019-07-21T15:35:46Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "MaterialDesign2",
+       "url": "https://github.com/pTidke/MaterialDesign2",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-07-21T15:17:51Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2019-07-21T15:17:41Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "awesome-android-ui",
+       "url": "https://github.com/pTidke/awesome-android-ui",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-07-02T08:05:09Z",
+       "primaryLanguage": null,
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-10-04T02:12:28Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "Fusion",
+       "url": "https://github.com/pTidke/Fusion",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-04-26T07:46:21Z",
+       "primaryLanguage": {
+        "name": "JavaScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2019-04-22T08:41:49Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "etherplate",
+       "url": "https://github.com/pTidke/etherplate",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2019-02-04T07:08:30Z",
+       "primaryLanguage": {
+        "name": "JavaScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2019-02-04T07:08:26Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "SetMed",
+       "url": "https://github.com/pTidke/SetMed",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2019-01-12T14:37:28Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2019-01-12T14:36:12Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "awesome-android-libraries",
+       "url": "https://github.com/pTidke/awesome-android-libraries",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2018-11-15T01:28:15Z",
+       "primaryLanguage": null,
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-11-15T01:28:14Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "amazing-dapp",
+       "url": "https://github.com/pTidke/amazing-dapp",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2018-10-24T17:52:32Z",
+       "primaryLanguage": {
+        "name": "JavaScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-10-24T17:52:21Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "Hackathon",
+       "url": "https://github.com/pTidke/Hackathon",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2018-09-05T19:17:15Z",
+       "primaryLanguage": {
+        "name": "C#"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-09-05T19:17:08Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "drizzle-box",
+       "url": "https://github.com/pTidke/drizzle-box",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2018-08-08T02:37:52Z",
+       "primaryLanguage": {
+        "name": "JavaScript"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-08-08T02:37:49Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "data": {
+   "user": {
+    "repositories": {
+     "pageInfo": {
+      "hasNextPage": false,
+      "endCursor": "Y3Vyc29yOnYyOpK0MjAxNy0xMC0xOFQwNjozOTo1MVrOCqYfAg=="
+     },
+     "nodes": [
+      {
+       "name": "awesome-android-tips",
+       "url": "https://github.com/pTidke/awesome-android-tips",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2018-06-03T02:02:51Z",
+       "primaryLanguage": null,
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-06-03T02:02:50Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "MaterialFileChooser",
+       "url": "https://github.com/pTidke/MaterialFileChooser",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2018-05-12T22:58:19Z",
+       "primaryLanguage": {
+        "name": "Kotlin"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-05-12T22:53:29Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "demo_android_tensorflow",
+       "url": "https://github.com/pTidke/demo_android_tensorflow",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2018-03-24T16:16:16Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-03-24T16:16:09Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "CoordinateNavigationBot",
+       "url": "https://github.com/pTidke/CoordinateNavigationBot",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2018-03-17T07:01:57Z",
+       "primaryLanguage": {
+        "name": "C#"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2018-03-17T07:01:38Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      },
+      {
+       "name": "Material-File-Picker",
+       "url": "https://github.com/pTidke/Material-File-Picker",
+       "isFork": true,
+       "isArchived": false,
+       "pushedAt": "2017-10-18T06:39:51Z",
+       "primaryLanguage": {
+        "name": "Java"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2017-10-18T06:39:50Z",
+         "history": {
+          "totalCount": 0,
+          "nodes": []
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+]

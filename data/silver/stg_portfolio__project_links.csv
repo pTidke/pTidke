@@ -1,0 +1,10 @@
+project_position,position,kind,label,href
+1,1,live,PyPI,https://pypi.org/project/ragnaroq/
+1,2,repo,repo,https://github.com/pTidke/ragnaroq
+3,1,live,live site,https://allabouttax.vercel.app/
+3,2,repo,repo,https://github.com/pTidke/nextjs-allabouttax
+4,1,live,live site,https://medi-vu-deep.vercel.app/
+4,2,repo,repo,https://github.com/pTidke/medi-vu-deep
+5,1,repo,repo,https://github.com/pTidke/RiskPulse
+7,1,live,live demo,https://trafficsensai.onrender.com/
+7,2,repo,repo,https://github.com/pTidke/TrafficSensAI

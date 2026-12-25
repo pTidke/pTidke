@@ -1,0 +1,5 @@
+position,file,role,employer,span,tenure,highlight_value,highlight_label
+1,sdsu_linc_lab.sql,Graduate AI Data Engineer,SDSU · LINC Lab,Feb 2025 — May 2026,1 yr 4 mo,3.8s → 1.7s,p95 latency
+2,tresvista_cpp.sql,Senior Data Engineer,TresVista · client: CPP Investments,Oct 2023 — Aug 2024,11 mo,1.2 TB/day,ingestion volume
+3,ltimindtree_sr_de.sql,Senior Data Engineer,LTIMindtree · client: Carrier Global,Jul 2021 — Oct 2023,2 yrs 4 mo,$650K/year,operating savings
+4,ltimindtree_de.sql,Data Engineer,LTIMindtree · client: Carrier Global,Jul 2020 — Jul 2021,1 yr 1 mo,-80%,regulatory reporting timelines

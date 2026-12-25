@@ -1,0 +1,54 @@
+skill_position,position,tool
+1,1,Python
+1,2,PySpark
+1,3,SQL
+1,4,Scala
+1,5,Java
+1,6,Pandas
+1,7,Bash
+1,8,TypeScript
+2,1,Airflow
+2,2,Spark
+2,3,Kafka
+2,4,Flink
+2,5,Faust
+2,6,dbt
+2,7,AWS Glue
+2,8,Hive
+2,9,Hadoop
+3,1,Databricks
+3,2,Snowflake
+3,3,BigQuery
+3,4,Delta Lake
+3,5,Apache Iceberg
+3,6,DuckDB
+3,7,PostgreSQL
+3,8,MinIO
+4,1,AWS
+4,2,Azure
+4,3,GCP
+4,4,Docker
+4,5,Kubernetes
+4,6,Terraform
+4,7,GitHub Actions
+4,8,CloudWatch
+4,9,Grafana
+5,1,Medallion
+5,2,Dimensional Modeling
+5,3,SCD Type 1 & 2
+5,4,Data Contracts
+5,5,Data Quality
+5,6,PyTest
+5,7,Power BI
+5,8,QuickSight
+6,1,RAG
+6,2,LangChain
+6,3,Azure OpenAI
+6,4,ChromaDB
+6,5,RAGAS
+6,6,LLM-as-a-Judge
+6,7,MCP
+6,8,Claude Code
+6,9,FastAPI
+6,10,SageMaker
+6,11,Weights & Biases

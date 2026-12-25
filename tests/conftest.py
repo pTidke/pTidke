@@ -14,6 +14,20 @@ BRONZE = FIXTURES / "bronze"
 NOW = datetime(2026, 12, 25, 4, 30, tzinfo=timezone.utc)  # two hours after the fixtures were recorded
 
 
+RUNNER_VARIABLES = ("GITHUB_ACTIONS", "GITHUB_RUN_NUMBER", "GITHUB_OUTPUT", "GITHUB_TOKEN", "GITHUB_REPOSITORY_OWNER")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def no_runner_environment():
+    """The pipeline reads a few variables GitHub Actions sets. Tests must not: a test that
+    wants one sets it itself, so the suite gives the same answer on a laptop and on a runner,
+    and never writes into the runner's own output file."""
+    with pytest.MonkeyPatch.context() as patch:
+        for name in RUNNER_VARIABLES:
+            patch.delenv(name, raising=False)
+        yield
+
+
 def _edit(path: Path, change) -> None:
     data = json.loads(path.read_text())
     data = change(data) or data

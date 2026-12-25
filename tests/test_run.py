@@ -7,7 +7,7 @@ import pytest
 
 from pipeline.run import main
 
-from conftest import BRONZE, make_broken_bronze, make_warned_bronze
+from conftest import BRONZE, RUNNER_VARIABLES, make_broken_bronze, make_warned_bronze
 
 RAW_SNAKE = Path(__file__).parent / "fixtures" / "snake-raw.svg"
 NOW = "2026-12-25T04:30:00Z"
@@ -32,6 +32,10 @@ def published(tmp_path_factory) -> Path:
     root = tmp_path_factory.mktemp("repo")
     assert run(root, "--snake-raw", str(RAW_SNAKE)) == 0
     return root
+
+
+def test_the_suite_does_not_see_the_runners_environment():
+    assert not set(RUNNER_VARIABLES) & set(os.environ)
 
 
 def test_an_offline_run_publishes_the_page_and_its_data(published):

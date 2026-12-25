@@ -214,3 +214,33 @@ def test_a_renamed_portfolio_field_fails_the_build_and_names_the_column(built_br
     summary = failure_summary(built_broken.results)
     assert "stg_portfolio__projects" in summary
     assert "name" in summary
+
+
+# ── what the review found ─────────────────────────────────────────────────
+
+def test_a_renamed_field_that_only_some_items_carry_fails_the_build_and_is_named(built_renamed):
+    assert not built_renamed.ok
+    summary = failure_summary(built_renamed.results)
+    for field in ("projects.metrics", "projects.links", "projects.stack", "skills.tools", "experience.client",
+                  "certificates.href"):
+        assert field in summary, f"{field} is not named in:\n{summary}"
+
+
+def test_projects_without_any_status_and_a_full_commit_page_are_warnings(built_warned):
+    assert built_warned.ok
+    warned = {result["test"] for result in built_warned.results["results"] if result["status"] == "warn"}
+    assert warned == {"portfolio_still_marks_project_status", "no_repo_hit_the_commit_page_cap"}
+    status = next(r for r in built_warned.results["results"] if r["test"] == "portfolio_still_marks_project_status")
+    assert status["rows"] and status["rows"][0]["field"] == "projects.status"
+
+
+def test_a_link_that_is_not_https_fails_the_build_and_is_quoted(built_bad_link):
+    assert not built_bad_link.ok
+    lines = failure_summary(built_bad_link.results).splitlines()
+    assert lines[0].startswith("links_are_absolute_urls")  # a test over several models names itself, not one of them
+    assert any("mart_certificates.href" in line and "javascript:alert(1)" in line for line in lines[1:])
+
+
+def test_the_activity_grid_keeps_the_whole_repo_name(built):
+    labels = {cell["label"] for cell in rows(built.gold, "mart_activity_grid")}
+    assert "iconnect-calls-releases" in labels and "iconnect-calls" not in labels

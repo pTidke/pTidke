@@ -1,4 +1,5 @@
 import csv
+import os
 import shutil
 from pathlib import Path
 
@@ -6,7 +7,7 @@ import pytest
 
 from pipeline.run import main
 
-from conftest import BRONZE, make_broken_bronze
+from conftest import BRONZE, make_broken_bronze, make_warned_bronze
 
 RAW_SNAKE = Path(__file__).parent / "fixtures" / "snake-raw.svg"
 NOW = "2026-12-25T04:30:00Z"
@@ -95,3 +96,93 @@ def test_the_run_reports_its_test_count_to_the_workflow(tmp_path, monkeypatch):
     assert "tests_passed=" in output.read_text()
     assert history(tmp_path / "repo")[0]["run_number"] == "77"
     assert not (tmp_path / "repo" / "assets" / "snake.svg").exists()
+
+
+# ── what the review found ─────────────────────────────────────────────────
+
+def a_published_page(root: Path) -> dict[str, bytes]:
+    (root / "assets").mkdir(parents=True)
+    (root / "README.md").write_text("the page as last published\n")
+    (root / "assets" / "about.svg").write_text("<svg/>")
+    return snapshot(root)
+
+
+def test_a_failed_fetch_leaves_the_page_untouched(tmp_path, monkeypatch, capsys):
+    before = a_published_page(tmp_path / "repo")
+
+    def refuse(*args, **kwargs):
+        raise RuntimeError("GitHub API answered 502")
+
+    monkeypatch.setenv("GITHUB_TOKEN", "not-a-real-token")
+    monkeypatch.setattr("pipeline.run.ingest_github", refuse)
+    assert main(["--root", str(tmp_path / "repo")]) == 1
+    assert "502" in capsys.readouterr().err
+    assert snapshot(tmp_path / "repo") == before
+
+
+def test_a_failed_render_leaves_the_page_untouched(tmp_path, monkeypatch, capsys):
+    from pipeline.render.canvas import LayoutError
+
+    before = a_published_page(tmp_path / "repo")
+
+    def refuse(*args, **kwargs):
+        raise LayoutError("'a long name' is 500.0px wide but has 100.0px in 'about.md'")
+
+    monkeypatch.setattr("pipeline.run.build_all", refuse)
+    assert run(tmp_path / "repo") == 1
+    assert "about.md" in capsys.readouterr().err
+    assert snapshot(tmp_path / "repo") == before
+
+
+def test_publishing_swaps_folders_and_never_fills_the_old_ones(published, tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    shutil.copytree(published, root)
+    (root / "assets" / "stale.svg").write_text("<svg/>")
+    real = shutil.rmtree
+
+    def cannot_remove_assets(path, ignore_errors=False, **kwargs):
+        if Path(path).resolve() == (root / "assets").resolve():
+            if ignore_errors:
+                return None
+            raise PermissionError(f"cannot remove {path}")
+        return real(path, ignore_errors=ignore_errors, **kwargs)
+
+    monkeypatch.setattr(shutil, "rmtree", cannot_remove_assets)
+    assert run(root, "--skip-snake") == 0
+    assert not (root / "assets" / "assets").exists()
+    assert not (root / "assets" / "stale.svg").exists()
+    assert (root / "assets" / "about.svg").is_file() and len(history(root)) == 2
+
+
+def test_a_swap_that_fails_part_way_is_reported(published, tmp_path, monkeypatch, capsys):
+    root = tmp_path / "repo"
+    shutil.copytree(published, root)
+    real = os.replace
+
+    def locked_readme(source, target, **kwargs):
+        if Path(target).name == "README.md" and Path(target).parent.resolve() == root.resolve():
+            raise PermissionError("README.md is locked")
+        return real(source, target, **kwargs)
+
+    monkeypatch.setattr(os, "replace", locked_readme)
+    assert run(root, "--skip-snake") == 1
+    error = capsys.readouterr().err
+    assert "publish" in error and "README.md is locked" in error
+
+
+def test_a_snake_file_that_cannot_be_framed_keeps_the_old_snake_and_says_so(published, tmp_path, capsys):
+    root = tmp_path / "repo"
+    shutil.copytree(published, root)
+    odd = tmp_path / "odd-snake.svg"
+    odd.write_text(RAW_SNAKE.read_text(encoding="utf-8").replace('viewBox="-16 -32 880 192"',
+                                                                 'viewBox="-16,-32,880,192"'))
+    before = (root / "assets" / "snake.svg").read_bytes()
+    assert run(root, "--snake-raw", str(odd)) == 0
+    assert (root / "assets" / "snake.svg").read_bytes() == before
+    assert "warning" in capsys.readouterr().out.lower()
+
+
+def test_dbt_warnings_are_spelled_out(tmp_path, capsys):
+    assert run(tmp_path / "repo", "--skip-snake", bronze=make_warned_bronze(tmp_path / "bronze")) == 0
+    output = capsys.readouterr().out
+    assert "portfolio_still_marks_project_status" in output and "projects.status" in output

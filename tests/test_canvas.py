@@ -144,3 +144,12 @@ def test_spaces_take_room_but_draw_nothing():
     assert len(root.find(f"{SVG}defs").findall(f"{SVG}path")) == 1
     assert len(root.findall(f".//{SVG}use")) == 2
     assert spaced == pytest.approx(3 * measure("a", MONO, 12))
+
+
+def test_text_that_leaves_the_canvas_is_an_error():
+    with pytest.raises(LayoutError, match="leaves"):
+        Canvas(100, 40, "t").text(60, 20, "far too long for what is left")
+    with pytest.raises(LayoutError, match="leaves"):
+        Canvas(100, 40, "t").text(20, 20, "starts before the left edge", anchor="end")
+    with pytest.raises(LayoutError, match="leaves"):
+        Canvas(100, 40, "t").text(10, 60, "below")

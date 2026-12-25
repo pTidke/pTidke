@@ -1,10 +1,11 @@
 import json
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 
-from pipeline.ingest_portfolio import dump_portfolio, ingest_portfolio
+from pipeline.ingest_portfolio import child_env, dump_portfolio, ingest_portfolio
 
 FIXTURES = Path(__file__).parent / "fixtures"
 GOOD = FIXTURES / "portfolio_src"
@@ -42,3 +43,30 @@ def test_a_failed_read_writes_nothing(tmp_path):
     with pytest.raises(RuntimeError):
         ingest_portfolio(tmp_path, repo_url="https://example.test/repo.git", now=NOW, checkout=BROKEN)
     assert list(tmp_path.iterdir()) == []
+
+
+CREDENTIALS = ("GITHUB_TOKEN", "GH_TOKEN", "ACTIONS_RUNTIME_TOKEN", "NPM_TOKEN", "AWS_SECRET_ACCESS_KEY")
+
+
+def test_child_processes_keep_the_path_but_no_credentials(monkeypatch):
+    for name in CREDENTIALS:
+        monkeypatch.setenv(name, "sentinel")
+    monkeypatch.setenv("PATH", "/usr/bin:/bin")
+    env = child_env()
+    assert env["PATH"] == "/usr/bin:/bin"
+    assert not set(CREDENTIALS) & set(env)
+
+
+def test_the_portfolio_code_never_sees_a_token(tmp_path, monkeypatch):
+    """The content file is code from another repo: it runs, so it must not be able to read a credential."""
+    source = tmp_path / "src"
+    shutil.copytree(GOOD, source)
+    data = source / "lib" / "data.ts"
+    original = data.read_text()
+    snooping = original.replace(
+        '"Test Person"', '`${process.env.GITHUB_TOKEN ?? "none"}/${process.env.GH_TOKEN ?? "none"}`')
+    assert snooping != original
+    data.write_text(snooping)
+    monkeypatch.setenv("GITHUB_TOKEN", "sentinel")
+    monkeypatch.setenv("GH_TOKEN", "sentinel")
+    assert dump_portfolio(data)["profile"]["name"] == "none/none"

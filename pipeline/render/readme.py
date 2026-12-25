@@ -24,9 +24,18 @@ class Image:
     href: str | None = None
 
 
+def _t(value: object) -> str:
+    """Text from data, safe inside a tag: escaped, and on one line.
+
+    A blank line ends an HTML block in Markdown, so a line break carried in from
+    the data could cut a tag in two.
+    """
+    return escape(" ".join(str(value).split()))
+
+
 def image(item: Image) -> str:
-    tag = f'<img src="{escape(item.src)}" width="{item.width}" alt="{escape(item.alt)}">'
-    return f'<a href="{escape(item.href)}">{tag}</a>' if item.href else tag
+    tag = f'<img src="{_t(item.src)}" width="{item.width}" alt="{_t(item.alt)}">'
+    return f'<a href="{_t(item.href)}">{tag}</a>' if item.href else tag
 
 
 def row(items: list[Image]) -> str:
@@ -34,25 +43,25 @@ def row(items: list[Image]) -> str:
 
 
 def caption(text: str) -> str:
-    return f'<p align="center"><sub><code>{escape(text)}</code></sub></p>'
+    return f'<p align="center"><sub><code>{_t(text)}</code></sub></p>'
 
 
 def certificates(rows: list[dict]) -> str:
     """Certificates as real links, one line per issuer; an award without a link is plain text."""
     groups: dict[str, list[str]] = {}
     for row_ in sorted(rows, key=lambda r: (int(r["issuer_position"]), int(r["position"]))):
-        title = escape(row_["title"])
+        title = _t(row_["title"])
         groups.setdefault(row_["issuer"], []).append(
-            f'<a href="{escape(row_["href"])}">{title}</a>' if row_["href"] else title
+            f'<a href="{_t(row_["href"])}">{title}</a>' if row_["href"] else title
         )
-    lines = [f"  <b>{escape(issuer)}</b> · " + " · ".join(items) for issuer, items in groups.items()]
+    lines = [f"  <b>{_t(issuer)}</b> · " + " · ".join(items) for issuer, items in groups.items()]
     return '<p align="center">\n' + "<br>\n".join(lines) + "\n</p>"
 
 
 def closing(workflow_url: str) -> str:
     links = [("models", "profile/models"), ("data/bronze", "data/bronze"), ("data/silver", "data/silver"),
              ("data/gold", "data/gold"), ("latest run", workflow_url), ("how it works", "pipeline/README.md")]
-    joined = " · ".join(f'<a href="{escape(href)}">{escape(text)}</a>' for text, href in links)
+    joined = " · ".join(f'<a href="{_t(href)}">{_t(text)}</a>' for text, href in links)
     return f'<p align="center">\n  {CLOSING}<br>\n  {joined}\n</p>'
 
 
@@ -71,5 +80,5 @@ def render(*, top: list[Image], buttons: list[Image], experience: list[Image], p
     parts += [caption("how this page is built"), row(built), closing(workflow_url)]
     if snake:
         parts += [caption("off the clock"), row([snake])]
-    parts.append(f'<p align="center"><sub>{escape(SIGN_OFF)}</sub></p>')
+    parts.append(f'<p align="center"><sub>{_t(SIGN_OFF)}</sub></p>')
     return "\n\n".join(parts) + "\n"

@@ -71,6 +71,56 @@ def make_broken_bronze(target: Path) -> Path:
     return target
 
 
+def make_renamed_bronze(target: Path) -> Path:
+    """The portfolio renamed fields that only some items carry, so no not_null test can see it."""
+    shutil.copytree(BRONZE, target)
+    renames = {
+        "projects": {"metrics": "numbers", "links": "urls", "stack": "tech", "status": "state"},
+        "experience": {"client": "customer"},
+        "skills": {"tools": "toolset"},
+        "certificates": {"href": "url"},
+    }
+
+    def rename(content):
+        for name, fields in renames.items():
+            for item in content[name]:
+                for old, new in fields.items():
+                    if old in item:
+                        item[new] = item.pop(old)
+
+    _edit(target / "portfolio" / "content.json", rename)
+    return target
+
+
+def make_warned_bronze(target: Path) -> Path:
+    """Nothing is wrong, two things deserve a look: no project carries a status, one repo is past the commit page."""
+    shutil.copytree(BRONZE, target)
+
+    def no_status(content):
+        for project in content["projects"]:
+            project.pop("status", None)
+
+    def busy_repo(pages):
+        node = next(node for page in pages for node in page["data"]["user"]["repositories"]["nodes"]
+                    if node["defaultBranchRef"])
+        node["defaultBranchRef"]["target"]["history"]["totalCount"] = 150
+
+    _edit(target / "portfolio" / "content.json", no_status)
+    _edit(target / "github" / "repos.json", busy_repo)
+    return target
+
+
+def make_bad_link_bronze(target: Path) -> Path:
+    """One credential link in the portfolio is not an https address."""
+    shutil.copytree(BRONZE, target)
+
+    def script_link(content):
+        content["certificates"][0]["href"] = "javascript:alert(1)"
+
+    _edit(target / "portfolio" / "content.json", script_link)
+    return target
+
+
 @dataclass(frozen=True)
 class Built:
     ok: bool
@@ -104,6 +154,24 @@ def built_edge(tmp_path_factory) -> Built:
 def built_broken(tmp_path_factory) -> Built:
     work = tmp_path_factory.mktemp("broken")
     return _build(make_broken_bronze(work / "bronze"), work)
+
+
+@pytest.fixture(scope="session")
+def built_renamed(tmp_path_factory) -> Built:
+    work = tmp_path_factory.mktemp("renamed")
+    return _build(make_renamed_bronze(work / "bronze"), work)
+
+
+@pytest.fixture(scope="session")
+def built_warned(tmp_path_factory) -> Built:
+    work = tmp_path_factory.mktemp("warned")
+    return _build(make_warned_bronze(work / "bronze"), work)
+
+
+@pytest.fixture(scope="session")
+def built_bad_link(tmp_path_factory) -> Built:
+    work = tmp_path_factory.mktemp("bad_link")
+    return _build(make_bad_link_bronze(work / "bronze"), work)
 
 
 @pytest.fixture(scope="session")

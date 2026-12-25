@@ -90,6 +90,9 @@ class Canvas:
             x -= width / 2
         elif anchor != "start":
             raise ValueError(f"unknown anchor: {anchor}")
+        if x < -0.5 or x + width > self.width + 0.5 or y - size * 0.7 < 0 or y > self.height:
+            raise LayoutError(f"{s!r} leaves the canvas of '{self.title}' ({self.width}×{self.height}) "
+                              f"at x {x:.1f}–{x + width:.1f}, baseline {y:.1f}")
         uses = []
         for g in glyphs:
             if not T.glyph_path(g.font, g.weight, g.gid):

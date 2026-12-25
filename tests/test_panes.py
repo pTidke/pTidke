@@ -218,3 +218,20 @@ def test_the_same_rows_draw_the_same_bytes(gold, lineage, run_info):
     assert first == panes.pipeline_lineage(lineage, replace(run_info))
     project = by_position(gold["mart_projects"])[2]
     assert panes.project(project) == panes.project(dict(project))
+
+
+# ── what the review found ─────────────────────────────────────────────────
+
+def test_alt_text_keeps_names_as_they_are_written(gold):
+    ragnaroq = by_position(gold["mart_projects"])[0]
+    assert "PyPI." in panes.project(ragnaroq)[1]
+    alt = panes.skills(by_position(gold["mart_skills"])[3:], "4–6")[1]
+    assert "AI SYSTEMS:" in alt and "Ai systems" not in alt
+
+
+def test_activity_says_what_each_row_counts(gold):
+    alt = panes.activity(gold["mart_activity_grid"], gold["mart_activity_summary"][0],
+                         by_position(gold["mart_language_mix"]))[1]
+    assert alt.startswith("My commits per day in public repos")
+    assert "iconnect-calls-releases 1" in alt
+    assert "All activity in that time: 193 contributions." in alt

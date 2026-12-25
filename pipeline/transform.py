@@ -57,23 +57,49 @@ def _load(build_dir: Path, name: str) -> dict:
     return json.loads((build_dir / TARGET / name).read_text(encoding="utf-8"))
 
 
-def _digest(build_dir: Path) -> dict:
-    """run_results joined with the manifest, so each result knows its model, column and test."""
+def _failing_rows(build_dir: Path, sql: str, limit: int = 12) -> list[dict]:
+    """The first rows a failed test returned, read back from the database it ran against."""
+    import duckdb
+
+    try:
+        connection = duckdb.connect(str(build_dir / DATABASE), read_only=True)
+        try:
+            cursor = connection.execute(f"select * from (\n{sql.strip().rstrip(';')}\n) limit {limit}")
+            names = [column[0] for column in cursor.description]
+            return [dict(zip(names, row)) for row in cursor.fetchall()]
+        finally:
+            connection.close()
+    except Exception:  # the rows only explain a failure; not getting them must not hide it
+        return []
+
+
+def _digest(build_dir: Path, with_rows: bool = False) -> dict:
+    """run_results joined with the manifest, so each result knows its model, column and test.
+
+    A test attached to one model is reported as that model and column. A test
+    written as its own query can span several models, so it is reported under its
+    own name, with the rows it returned when `with_rows` is set.
+    """
     run_results, manifest = _load(build_dir, "run_results.json"), _load(build_dir, "manifest.json")
     results = []
     for result in run_results["results"]:
         node = manifest["nodes"].get(result["unique_id"], {})
         is_test = node.get("resource_type") == "test"
+        generic = bool(node.get("test_metadata"))
         attached = node.get("attached_node") or next(iter(node.get("depends_on", {}).get("nodes", [])), None)
-        results.append({
+        entry = {
             "unique_id": result["unique_id"],
             "resource_type": node.get("resource_type", result["unique_id"].split(".")[0]),
             "status": result["status"],
             "message": result.get("message"),
-            "model": attached.split(".")[-1] if is_test and attached else node.get("name"),
+            "model": (attached.split(".")[-1] if generic and attached else None) if is_test else node.get("name"),
             "column": node.get("column_name"),
             "test": (node.get("test_metadata") or {}).get("name") or node.get("name") if is_test else None,
-        })
+        }
+        noteworthy = result["status"] in _FAILED or result["status"] in _WARNED
+        if with_rows and is_test and not generic and noteworthy and result.get("compiled_code"):
+            entry["rows"] = _failing_rows(build_dir, result["compiled_code"])
+        results.append(entry)
     return {"results": results, "elapsed_time": run_results.get("elapsed_time", 0.0)}
 
 
@@ -100,7 +126,7 @@ def run_dbt(bronze_dir: Path, *, now: datetime, build_dir: Path) -> tuple[bool, 
     (build_dir / "dbt_output.log").write_text(output, encoding="utf-8")
 
     try:
-        digest = _digest(build_dir)
+        digest = _digest(build_dir, with_rows=True)
     except (OSError, json.JSONDecodeError, KeyError):
         # dbt stopped before it ran anything, for example on a project that does not parse
         return False, {"results": [], "elapsed_time": 0.0, "error": output.strip()[-1500:]}
@@ -110,18 +136,31 @@ def run_dbt(bronze_dir: Path, *, now: datetime, build_dir: Path) -> tuple[bool, 
     return process.returncode == 0 and not failed, digest
 
 
+def _describe(result: dict) -> list[str]:
+    """`model.column: test — message`, or `test — message` and the rows it returned for a test of its own."""
+    where = ".".join(part for part in (result["model"], result["column"]) if part)
+    what = " — ".join(part for part in (result["test"], result["message"]) if part)
+    lines = [f"{where}: {what}" if where else what]
+    for row in result.get("rows") or []:
+        lines.append("    " + " · ".join(f"{name}={value}" for name, value in row.items()))
+    return lines
+
+
 def failure_summary(run_results: dict) -> str:
-    """One line per failed node: `model.column: test — message`."""
+    """What failed, one node per line, with the offending rows under a test that has its own query."""
     lines = []
     for result in run_results.get("results", []):
-        if result["status"] not in _FAILED:
-            continue
-        where = ".".join(part for part in (result["model"], result["column"]) if part)
-        what = " — ".join(part for part in (result["test"], result["message"]) if part)
-        lines.append(f"{where}: {what}")
+        if result["status"] in _FAILED:
+            lines += _describe(result)
     if run_results.get("error"):
         lines.append(run_results["error"])
     return "\n".join(lines)
+
+
+def warnings(run_results: dict) -> list[str]:
+    """One line per test that passed with a warning."""
+    return [" ".join(line.strip() for line in _describe(result))
+            for result in run_results.get("results", []) if result["status"] in _WARNED]
 
 
 def read_run_info(build_dir: Path, *, run_number: str, run_at: datetime, portfolio_sha: str) -> RunInfo:

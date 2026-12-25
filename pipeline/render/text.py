@@ -73,10 +73,18 @@ def _runs(text: str, font: str) -> list[tuple[str, str]]:
     return runs
 
 
+# Tabs and line breaks are drawn as spaces; characters that never show (variation
+# selectors, zero-width marks) are left out. Neither has a glyph, and neither is a
+# reason to stop the page.
+_PLAIN = {**{ord(char): " " for char in "\t\n\r\f\v"},
+          **{code: None for code in (0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, *range(0xFE00, 0xFE10))}}
+
+
 @lru_cache(maxsize=8192)
 def _shape(text: str, font: str, size: float, weight: int, tracking: float) -> tuple[tuple[Glyph, ...], float]:
     glyphs: list[Glyph] = []
     pen_x = 0.0
+    text = text.translate(_PLAIN)
     for run_font, run_text in _runs(text, font):
         scale = size / units_per_em(run_font)
         buf = hb.Buffer()

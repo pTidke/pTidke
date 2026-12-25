@@ -93,6 +93,11 @@ def _count_word(count: int) -> str:
     return _NUMBER_WORDS[count] if 0 <= count < len(_NUMBER_WORDS) else str(count)
 
 
+def _upper_first(text: str) -> str:
+    """Capital first letter, the rest as written (str.capitalize would turn PyPI into Pypi)."""
+    return text[:1].upper() + text[1:]
+
+
 def _sentence(text: str) -> str:
     text = _clean(text)
     return text if not text or text[-1] in ".!?" else text + "."
@@ -301,7 +306,7 @@ def project(p: dict, today: date | None = None, height: int | None = None) -> Re
         f"{p['name']}: {_sentence(p['summary'])}",
         _sentence(f"{metric_value} {metric_label}") if metric_value else "",
         f"Built with {', '.join(tools)}." if tools else "",
-        _sentence(_clean(p["note"]).replace("↗", "").strip().capitalize()),
+        _sentence(_upper_first(_clean(p["note"]).replace("↗", "").strip())),
         f"Last commit {f'{commit:%B %Y}' if other_year else _long(commit)}." if commit else "",
     ]))
 
@@ -363,7 +368,7 @@ def skills(domains: list[dict], label: str, height: int | None = None) -> Result
     total = max(math.ceil(natural), height or 0)
     count = sum(int(domain["tool_count"]) for domain in domains)
     alt = "Skills. " + " ".join(
-        f"{domain['domain'].capitalize()}: {domain['tools'].replace(' · ', ', ')}." for domain in domains
+        f"{domain['domain'].upper()}: {domain['tools'].replace(' · ', ', ')}." for domain in domains
     )
 
     c = pane(W, total, file=f"skills/ {label}", dot="d-teal", note=f"{count} tools", title=alt)
@@ -563,10 +568,11 @@ def activity(grid: list[dict], summary: dict, languages: list[dict], height: int
     start_day, end_day = _day(summary["window_start"]), _day(summary["window_end"])
     contributions = f"{int(summary['contributions_12mo']):,}"
     commits = [(cells[0]["label"], sum(int(cell["commits"]) for cell in cells)) for cells in repos]
+    everything = sum(int(cell["commits"]) for cells in totals for cell in cells)
     alt = " ".join(filter(None, [
-        f"Commits per day over the last 28 days, {_long(start_day)} to {_long(end_day)}:",
-        (", ".join(f"{label} {count}" for label, count in commits) + ".") if commits
-        else "no commits in public repos.",
+        f"My commits per day in public repos over the last 28 days, {_long(start_day)} to {_long(end_day)}:",
+        (", ".join(f"{label} {count}" for label, count in commits) + ".") if commits else "none.",
+        f"All activity in that time: {everything:,} contribution{'' if everything == 1 else 's'}." if totals else "",
         f"{contributions} contributions in the last 12 months, a {summary['current_streak_days']}-day streak, "
         f"{summary['repos_active_28d']} repos active.",
         ("Languages: " + ", ".join(f"{l['language']} {l['pct']}%" for l in languages) + ".") if languages else "",
@@ -612,7 +618,7 @@ def activity(grid: list[dict], summary: dict, languages: list[dict], height: int
                       fill="ink-faint")
 
     _dock(c, total, [{"text": f"{_short(start_day)} → {_short(end_day)}", "fill": "ink-faint"}],
-          ("public repos · my commits", "ink-faint"))
+          ("my commits · all: contributions", "ink-faint"))
     return c.render(), alt
 
 

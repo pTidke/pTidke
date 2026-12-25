@@ -8,6 +8,8 @@ objects as JSON, with the commit they came from.
 from __future__ import annotations
 
 import json
+import os
+import re
 import subprocess
 import tempfile
 from datetime import datetime
@@ -19,8 +21,21 @@ SCRIPT = Path(__file__).resolve().parent / "dump_portfolio.mts"
 TSX = "tsx@4.23.16"
 
 
+_CREDENTIAL = re.compile(r"TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|PRIVATE_KEY|API_KEY|ACCESS_KEY", re.IGNORECASE)
+
+
+def child_env() -> dict[str, str]:
+    """The environment for git and for the portfolio's own code, without anything that looks like a credential.
+
+    The content file is TypeScript from another repo, run by a package fetched from
+    npm. Neither gets to read the token this pipeline was started with.
+    """
+    return {name: value for name, value in os.environ.items()
+            if not _CREDENTIAL.search(name) and not name.startswith("ACTIONS_") and name != "SSH_AUTH_SOCK"}
+
+
 def _run(command: list[str], **kwargs) -> subprocess.CompletedProcess:
-    return subprocess.run(command, capture_output=True, text=True, timeout=180, **kwargs)
+    return subprocess.run(command, capture_output=True, text=True, timeout=180, env=child_env(), **kwargs)
 
 
 def dump_portfolio(data_ts: Path) -> dict:

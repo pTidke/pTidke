@@ -14,7 +14,7 @@ ingest  →  bronze  →  dbt build (staging → marts, tests)  →  render  →
 |---|---|---|---|
 | Ingest | Reads the contribution calendar and public repos from GitHub's GraphQL API, and the content file of the [portfolio site](https://github.com/pTidke/portfolio-pnt). | [`ingest_github.py`](ingest_github.py), [`ingest_portfolio.py`](ingest_portfolio.py) | [`data/bronze/`](../data/bronze): the raw JSON, exactly as it arrived |
 | Transform | dbt on DuckDB. Staging models pick the JSON apart into typed rows; marts hold exactly what the page shows. | [`profile/models/`](../profile/models), [`transform.py`](transform.py) | [`data/silver/`](../data/silver) and [`data/gold/`](../data/gold) as CSV |
-| Test | Runs inside `dbt build`: not-null, unique, accepted-values and relationship tests, an enforced contract on every mart, a freshness check on the sources, and a shape check on the portfolio data. | [`_staging.yml`](../profile/models/staging/_staging.yml), [`_marts.yml`](../profile/models/marts/_marts.yml), [`profile/tests/`](../profile/tests) | pass, or the run stops here |
+| Test | Runs inside `dbt build`: not-null, unique, accepted-values and relationship tests, an enforced contract on every mart, a freshness check on the sources, and a shape check on the portfolio data that also notices a renamed optional field. | [`_staging.yml`](../profile/models/staging/_staging.yml), [`_marts.yml`](../profile/models/marts/_marts.yml), [`profile/tests/`](../profile/tests) | pass, or the run stops here |
 | Snake | The contribution snake is drawn by [Platane/snk](https://github.com/Platane/snk) in the workflow, then recoloured to the page's palette and framed. | [`snake.py`](snake.py) | `assets/snake.svg` |
 | Render | Draws every pane as an SVG from the gold tables and dbt's own run results, and writes `README.md`. | [`render/`](render) | [`assets/`](../assets), [`README.md`](../README.md) |
 | Publish | Moves the new page into place only if everything above passed, and adds a row to the run history. | [`run.py`](run.py) | [`data/gold/run_history.csv`](../data/gold/run_history.csv) |
@@ -28,13 +28,15 @@ manifest, so it always shows the real graph.
 
 - **The portfolio renames or drops a field the page needs.** A `not_null` test
   on the staging model fails and the run stops with the model and column in the
-  message.
+  message. A field that only some items carry (a project's links, a role's
+  client) is checked by key: if no item has it any more, the run stops and
+  names the field.
 - **The GitHub API fails or rate-limits.** Bronze files are written all
   together or not at all; the run stops.
 - **The data is stale.** A test fails if either source was fetched more than 26
   hours before the run.
 - **Only the snake fails.** The snake is decoration: the page is published with
-  the snake that was already there.
+  the snake that was already there, and the run page shows a warning.
 
 In every failing case nothing is committed, the workflow turns red, and the
 page keeps showing the last good run with that run's date in its status bar.
@@ -57,28 +59,40 @@ page keeps showing the last good run with that run's date in its status bar.
 - **Same inputs, same bytes.** The run takes its time from one `now` value and
   never reads the clock again, so a rebuild from the same bronze files gives an
   identical page.
-- **No secrets.** The workflow uses only its built-in token and reads public
-  data.
+- **No secrets, and no write access where code from elsewhere runs.** The
+  workflow uses only its built-in token. The job that runs the pipeline, the
+  snake generator and the portfolio's content file can only read; a second job
+  that runs nothing but `git` commits the result. The portfolio's code is also
+  started without any token in its environment.
 
 ## Run it yourself
 
-You need [uv](https://docs.astral.sh/uv/) and Node.
+You need [uv](https://docs.astral.sh/uv/), Node and, for the first command
+below, `jq`.
 
 ```bash
 uv sync
 ```
 
+A run rewrites `README.md`, `assets/` and `data/` under `--root`, which is this
+repo unless you say otherwise. To try things without touching the page, point
+`--root` at a scratch folder as below. Leave committing the page to the
+workflow: a page committed from a laptop will collide with the bot's next one.
+
 Rebuild the page from the bronze files in the repo. `--now` has to be within 26
 hours of when they were fetched, or the freshness test stops the run:
 
 ```bash
-uv run python -m pipeline.run --offline data/bronze --now "$(jq -r .fetched_at data/bronze/github/_meta.json)"
+uv run python -m pipeline.run --root /tmp/profile-page --offline data/bronze --now "$(jq -r .fetched_at data/bronze/github/_meta.json)"
 ```
 
-A live run, with a token that can read public data:
+A live run needs a GitHub token to read the API. The workflow's own token sees
+what a signed-out visitor sees. Your personal token sees your contribution
+calendar as you see it, which is the same thing only while "Private
+contributions" is switched on in your profile settings:
 
 ```bash
-GITHUB_TOKEN=$(gh auth token) uv run python -m pipeline.run
+GITHUB_TOKEN=$(gh auth token) uv run python -m pipeline.run --root /tmp/profile-page
 ```
 
 The tests:

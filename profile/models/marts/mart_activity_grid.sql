@@ -31,7 +31,7 @@ top_repos as (
 repo_rows as (
     select
         top_repos.row_position,
-        left(top_repos.repo_name, 14) as label,
+        top_repos.repo_name as label,
         false as is_total,
         days.day,
         cast(coalesce(repo_days.commits, 0) as integer) as commits

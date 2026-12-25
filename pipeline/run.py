@@ -25,7 +25,7 @@ from .ingest_portfolio import ingest_portfolio
 from .render.build import ASSET_BUDGET, RenderError, build_all, load_gold
 from .render.canvas import LayoutError
 from .render.text import MissingGlyph
-from .transform import export_csv, failure_summary, read_lineage, read_run_info, run_dbt
+from .transform import export_csv, failure_summary, read_lineage, read_run_info, run_dbt, warnings
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PORTFOLIO_REPO = "https://github.com/pTidke/portfolio-pnt.git"
@@ -55,6 +55,11 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
 
 def _say(message: str) -> None:
     print(message, flush=True)
+
+
+def _warn(message: str) -> None:
+    """Something worth a look that does not stop the run. On GitHub it shows as a warning on the run page."""
+    print(f"::warning::{message}" if os.environ.get("GITHUB_ACTIONS") else f"warning: {message}", flush=True)
 
 
 def _preflight(args: argparse.Namespace) -> None:
@@ -88,16 +93,28 @@ def _portfolio_sha(bronze: Path) -> str:
 
 
 def _publish(stage: Path, root: Path, history_row: str) -> None:
-    """Swap the staged output into place. Called only after every check has passed."""
+    """Swap the staged output into place. Called only after every check has passed.
+
+    The run history is completed inside the stage first, so it travels with the
+    data. Each folder is then swapped by renaming: the old one moves aside and the
+    new one takes its name. Nothing is ever copied into a folder that is still
+    there, and a folder that cannot be moved raises instead of being half replaced.
+    """
     history = root / HISTORY
     earlier = history.read_text(encoding="utf-8") if history.exists() else HISTORY_HEADER
+    (stage / HISTORY).write_text(earlier + history_row, encoding="utf-8")
+
+    retired = stage.parent / "retired"
+    shutil.rmtree(retired, ignore_errors=True)
     for folder in PUBLISHED_FOLDERS:
-        target = root / folder
-        shutil.rmtree(target, ignore_errors=True)
+        target, aside = root / folder, retired / folder
+        if target.exists():
+            aside.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(target, aside)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(stage / folder), str(target))
+        os.replace(stage / folder, target)
     os.replace(stage / "README.md", root / "README.md")
-    history.write_text(earlier + history_row, encoding="utf-8")
+    shutil.rmtree(retired, ignore_errors=True)
 
 
 def _run(args: argparse.Namespace) -> None:
@@ -121,22 +138,34 @@ def _run(args: argparse.Namespace) -> None:
     run = read_run_info(work / "dbt", run_number=os.environ.get("GITHUB_RUN_NUMBER") or "local", run_at=now,
                         portfolio_sha=_portfolio_sha(bronze))
     _say(f"transform PASS={run.passed} WARN={run.warned} ERROR={run.errored} ({run.tests_passed} tests)")
+    for line in warnings(results):
+        _warn(line)
 
-    fresh = snake.load_raw(args.snake_raw) if args.snake_raw and not args.skip_snake else None
+    wanted = bool(args.snake_raw) and not args.skip_snake
+    fresh = snake.load_raw(args.snake_raw) if wanted else None
     published = root / "assets" / "snake.svg"
     previous = published.read_text(encoding="utf-8") if published.exists() else None
-    _say("snake     " + ("new animation" if fresh else "keeping the published one" if previous else "none"))
 
     try:
-        weight = build_all(load_gold(stage / "data" / "gold"), run, read_lineage(work / "dbt"), fresh, stage,
-                           previous_snake=previous)
+        built = build_all(load_gold(stage / "data" / "gold"), run, read_lineage(work / "dbt"), fresh, stage,
+                          previous_snake=previous)
     except (RenderError, LayoutError, MissingGlyph, KeyError, IndexError, ValueError) as error:
         raise Stop(f"render failed, nothing was published: {type(error).__name__}: {error}") from error
-    _say(f"render    {len(list((stage / 'assets').iterdir()))} images, {weight / 1000:.0f} KB"
-         + (f" — over the {ASSET_BUDGET // 1000} KB budget" if weight > ASSET_BUDGET else ""))
+    _say("snake     " + {"new": "new animation", "kept": "keeping the published one", "none": "none"}[built.snake])
+    if built.snake_problem:
+        _warn(f"the new snake could not be framed ({built.snake_problem}); the page goes out without it")
+    elif wanted and fresh is None:
+        _warn(f"no usable snake at {args.snake_raw}; the page goes out without a new one")
+    _say(f"render    {len(list((stage / 'assets').iterdir()))} images, {built.weight / 1000:.0f} KB")
+    if built.weight > ASSET_BUDGET:
+        _warn(f"assets/ weighs {built.weight / 1000:.0f} KB, over the {ASSET_BUDGET // 1000} KB budget")
 
     duration = time.monotonic() - started
-    _publish(stage, root, f"{run.run_number},{iso(now)},{duration:.1f},{run.tests_passed},{run.portfolio_sha}\n")
+    try:
+        _publish(stage, root, f"{run.run_number},{iso(now)},{duration:.1f},{run.tests_passed},{run.portfolio_sha}\n")
+    except OSError as error:
+        raise Stop(f"publish failed part-way: {error}. README.md, assets/ and data/ in {root} may not belong "
+                   "together: put them back from git before the next run.") from error
     _say(f"publish   README.md, assets/ and data/ updated in {root}")
 
     if os.environ.get("GITHUB_OUTPUT"):

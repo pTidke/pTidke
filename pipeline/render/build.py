@@ -7,6 +7,7 @@ import math
 import re
 import shutil
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from pathlib import Path
 
 from .. import snake
@@ -21,6 +22,13 @@ _WIDTH = re.compile(r'<svg[^>]*? width="(\d+)"')
 
 class RenderError(Exception):
     """A pane came out in a state that must not be published."""
+
+
+@dataclass(frozen=True)
+class Built:
+    weight: int                       # bytes in assets/
+    snake: str                        # "new", "kept" (the one already published) or "none"
+    snake_problem: str | None = None  # why a new snake was not used
 
 
 def load_gold(gold_dir: Path) -> dict[str, list[dict]]:
@@ -49,11 +57,13 @@ def _check(name: str, svg: str) -> None:
 
 
 def build_all(gold: dict[str, list[dict]], run: RunInfo, lineage: Lineage, snake_svg: str | None, out_dir: Path,
-              previous_snake: str | None = None) -> int:
-    """Write out_dir/assets/*.svg and out_dir/README.md. Returns the weight of assets/ in bytes.
+              previous_snake: str | None = None) -> Built:
+    """Write out_dir/assets/*.svg and out_dir/README.md.
 
-    `snake_svg` is the generator's raw file. Without it the already published
-    snake pane (`previous_snake`) is kept, and with neither the section is left out.
+    `snake_svg` is the generator's raw file. Without it, or when it cannot be
+    framed, the already published snake pane (`previous_snake`) is kept, and with
+    neither the section is left out. The snake is decoration: nothing about it
+    stops the page.
     """
     about = gold["mart_about"][0]
     site = about["site_url"]
@@ -122,12 +132,17 @@ def build_all(gold: dict[str, list[dict]], run: RunInfo, lineage: Lineage, snake
     )
     built = [add("pipeline.svg", built_left, workflow_url), add("activity.svg", built_right)]
 
-    snake_image = None
+    snake_image, snake_state, snake_problem = None, "none", None
     if snake_svg:
-        snake_image = add("snake.svg", snake.snake_pane(snake_svg))
-    elif previous_snake:
+        try:
+            snake_image = add("snake.svg", snake.snake_pane(snake_svg))
+            snake_state = "new"
+        except Exception as error:  # whatever is wrong with a decoration, the page goes out without it
+            snake_problem = f"{type(error).__name__}: {error}"
+    if snake_image is None and previous_snake:
         assets["snake.svg"] = previous_snake
         snake_image = Image("assets/snake.svg", snake.WIDTH, snake.ALT)
+        snake_state = "kept"
 
     readme = render(top=top, buttons=buttons, experience=experience, projects=projects, skills=skills,
                     certificate_rows=gold["mart_certificates"], built=built, workflow_url=workflow_url,
@@ -139,4 +154,4 @@ def build_all(gold: dict[str, list[dict]], run: RunInfo, lineage: Lineage, snake
     for name, svg in assets.items():
         (out_dir / "assets" / name).write_text(svg, encoding="utf-8")
     (out_dir / "README.md").write_text(readme, encoding="utf-8")
-    return sum(len(svg.encode("utf-8")) for svg in assets.values())
+    return Built(sum(len(svg.encode("utf-8")) for svg in assets.values()), snake_state, snake_problem)

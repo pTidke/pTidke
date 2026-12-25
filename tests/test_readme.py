@@ -152,3 +152,40 @@ def test_text_from_the_data_cannot_break_the_markup(gold, lineage, run_info, tmp
     text = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "<script>" not in text and "<b>bold</b>" not in text
     assert "&lt;script&gt;" in text and "&quot;quoted&quot;" in text
+
+
+# ── what the review found ─────────────────────────────────────────────────
+
+OLD_SNAKE = '<svg xmlns="http://www.w3.org/2000/svg" width="820" height="217"><title>old snake</title></svg>'
+
+
+def test_build_reports_what_happened_to_the_snake(gold, lineage, run_info, tmp_path):
+    assert build_all(gold, run_info, lineage, RAW_SNAKE, tmp_path / "new").snake == "new"
+    assert build_all(gold, run_info, lineage, None, tmp_path / "kept", previous_snake=OLD_SNAKE).snake == "kept"
+    assert build_all(gold, run_info, lineage, None, tmp_path / "none").snake == "none"
+
+
+@pytest.mark.parametrize("damage", [
+    lambda raw: raw.replace('viewBox="-16 -32 880 192"', 'viewBox="-16,-32,880,192"'),
+    lambda raw: raw.replace("</svg>", "<text>hello</text></svg>"),
+], ids=["viewbox", "live-text"])
+def test_a_snake_that_cannot_be_framed_keeps_the_published_one(gold, lineage, run_info, tmp_path, damage):
+    raw = damage(RAW_SNAKE)
+    assert raw != RAW_SNAKE
+    result = build_all(gold, run_info, lineage, raw, tmp_path, previous_snake=OLD_SNAKE)
+    assert (tmp_path / "assets" / "snake.svg").read_text(encoding="utf-8") == OLD_SNAKE
+    assert result.snake == "kept" and result.snake_problem
+
+
+def test_line_breaks_in_the_data_cannot_break_the_markup(gold, lineage, run_info, tmp_path):
+    first, *others = sorted(gold["mart_projects"], key=lambda p: int(p["position"]))
+    messy = {**gold,
+             "mart_about": [{**gold["mart_about"][0], "title": "Data\tEngineer\n& AI Engineer"}],
+             "mart_projects": [{**first, "summary": "First line.\n\nSecond line\twith a tab."}, *others],
+             "mart_certificates": [{**gold["mart_certificates"][0], "title": "Two\nlines"},
+                                   *gold["mart_certificates"][1:]]}
+    build_all(messy, run_info, lineage, None, tmp_path)
+    text = (tmp_path / "README.md").read_text(encoding="utf-8")
+    assert "Two lines" in text and "First line. Second line with a tab." in text
+    assert all("\n" not in tag for tag in images(text))
+    assert all(block.startswith("<") for block in text.strip().split("\n\n"))  # no blank line inside a tag

@@ -143,3 +143,11 @@ def test_glyph_outlines_keep_the_shape_the_font_defines():
 def test_a_space_has_no_outline():
     glyphs, _ = shape(" ", SANS, 12)
     assert glyph_path(glyphs[0].font, glyphs[0].weight, glyphs[0].gid) == ""
+
+
+def test_tabs_and_line_breaks_are_drawn_as_spaces():
+    assert measure("a\tb\nc\r\nd", SANS, 12) == measure("a b c  d", SANS, 12)
+
+
+def test_invisible_characters_are_left_out():
+    assert measure("ok\ufe0f\u200b\u200d\ufeff", SANS, 12) == measure("ok", SANS, 12)

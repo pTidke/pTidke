@@ -1,0 +1,236 @@
+version: 2
+
+# Silver: bronze JSON picked apart into typed rows, one model per list.
+# The not_null tests on the portfolio models are the shape check: if the
+# portfolio renames or drops a field the page needs, the build stops here and
+# nothing is published.
+
+models:
+  # ── github ───────────────────────────────────────────────────────────────
+  - name: stg_github__calendar_days
+    description: One row per day of the contribution calendar.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: day
+        data_tests: [not_null, unique]
+      - name: contributions
+        data_tests: [not_null]
+
+  - name: stg_github__contribution_totals
+    description: The calendar's total for the last twelve months.
+    columns:
+      - name: contributions_12mo
+        data_tests: [not_null]
+
+  - name: stg_github__repos
+    description: Public repositories the profile owns.
+    columns:
+      - name: name
+        data_tests: [not_null, unique]
+      - name: url
+        data_tests: [not_null]
+      - name: commits_in_window
+        data_tests: [not_null]
+
+  - name: stg_github__commits
+    description: The owner's own commits on each default branch in the last 28 days.
+    columns:
+      - name: repo_name
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_github__repos')
+                field: name
+      - name: committed_at
+        data_tests: [not_null]
+
+  - name: stg_github__meta
+    description: When the GitHub fetch ran.
+    columns:
+      - name: fetched_at
+        data_tests: [not_null]
+
+  # ── portfolio ────────────────────────────────────────────────────────────
+  - name: stg_portfolio__profile
+    description: Name, title, tagline and contact links, one row.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: name
+        data_tests: [not_null]
+      - name: title
+        data_tests: [not_null]
+      - name: tagline
+        data_tests: [not_null]
+      - name: open_to_work
+        data_tests: [not_null]
+      - name: email
+        data_tests: [not_null]
+      - name: github
+        data_tests: [not_null]
+      - name: linkedin
+        data_tests: [not_null]
+      - name: site_url
+        data_tests: [not_null]
+      - name: resume_url
+        data_tests: [not_null]
+
+  - name: stg_portfolio__glance
+    description: The "at a glance" key and value rows.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: position
+        data_tests: [not_null, unique]
+      - name: key
+        data_tests: [not_null, unique]
+      - name: value
+        data_tests: [not_null]
+
+  - name: stg_portfolio__headlines
+    description: The headline numbers shown beside experience.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: position
+        data_tests: [not_null, unique]
+      - name: value
+        data_tests: [not_null]
+      - name: label
+        data_tests: [not_null]
+
+  - name: stg_portfolio__experience
+    description: One row per role, newest first.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: position
+        data_tests: [not_null, unique]
+      - name: file
+        data_tests: [not_null, unique]
+      - name: role
+        data_tests: [not_null]
+      - name: company
+        data_tests: [not_null]
+      - name: span
+        data_tests: [not_null]
+      - name: tenure
+        data_tests: [not_null]
+      - name: highlight_value
+        data_tests: [not_null]
+      - name: highlight_label
+        data_tests: [not_null]
+
+  - name: stg_portfolio__projects
+    description: One row per case study, in the portfolio's order.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: position
+        data_tests: [not_null, unique]
+      - name: file
+        data_tests: [not_null, unique]
+      - name: name
+        data_tests: [not_null, unique]
+      - name: approach
+        data_tests: [not_null]
+
+  - name: stg_portfolio__project_metrics
+    description: The numbers each case study reports.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: project_position
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_portfolio__projects')
+                field: position
+      - name: value
+        data_tests: [not_null]
+      - name: label
+        data_tests: [not_null]
+
+  - name: stg_portfolio__project_stack
+    description: The tools each case study lists, in order.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: project_position
+        data_tests: [not_null]
+      - name: tool
+        data_tests: [not_null]
+
+  - name: stg_portfolio__project_links
+    description: Where each case study can be tried or read.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: project_position
+        data_tests: [not_null]
+      - name: kind
+        data_tests:
+          - not_null
+          # a new kind is ignored by the marts, so it warns instead of stopping the page
+          - accepted_values:
+              arguments:
+                values: [live, repo]
+              config:
+                severity: warn
+      - name: label
+        data_tests: [not_null]
+      - name: href
+        data_tests: [not_null]
+
+  - name: stg_portfolio__skills
+    description: Skill domains and the colour the portfolio gives each.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: position
+        data_tests: [not_null, unique]
+      - name: domain
+        data_tests: [not_null, unique]
+      - name: accent
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [blue, teal, amber, green, violet]
+
+  - name: stg_portfolio__skill_tools
+    description: The tools inside each skill domain, in order.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: skill_position
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_portfolio__skills')
+                field: position
+      - name: tool
+        data_tests: [not_null]
+
+  - name: stg_portfolio__education
+    description: Degrees, newest first.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: position
+        data_tests: [not_null, unique]
+      - name: school
+        data_tests: [not_null]
+      - name: degree
+        data_tests: [not_null]
+
+  - name: stg_portfolio__certificates
+    description: Certificates and awards, in the portfolio's order.
+    data_tests: [at_least_one_row]
+    columns:
+      - name: position
+        data_tests: [not_null, unique]
+      - name: title
+        data_tests: [not_null]
+      - name: issuer
+        data_tests: [not_null]
+
+  - name: stg_portfolio__meta
+    description: When the portfolio content was read and from which commit.
+    columns:
+      - name: fetched_at
+        data_tests: [not_null]
+      - name: commit_sha
+        data_tests: [not_null]

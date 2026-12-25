@@ -1,0 +1,119 @@
+version: 2
+
+# Gold: exactly what the page draws. Every mart has an enforced contract, so a
+# column that changes name or type fails the build instead of the page.
+
+models:
+  - name: mart_about
+    description: The header pane, one row.
+    columns:
+      - {name: name, data_type: varchar, data_tests: [not_null]}
+      - {name: title, data_type: varchar, data_tests: [not_null]}
+      - {name: tagline, data_type: varchar, data_tests: [not_null]}
+      - {name: open_to_work, data_type: boolean, data_tests: [not_null]}
+      - {name: site_url, data_type: varchar, data_tests: [not_null]}
+      - {name: resume_url, data_type: varchar, data_tests: [not_null]}
+      - {name: email, data_type: varchar, data_tests: [not_null]}
+      - {name: linkedin_url, data_type: varchar, data_tests: [not_null]}
+      - {name: github_url, data_type: varchar, data_tests: [not_null]}
+
+  - name: mart_about_rows
+    description: The key and value rows under the name.
+    columns:
+      - {name: position, data_type: integer, data_tests: [not_null, unique]}
+      - {name: key, data_type: varchar, data_tests: [not_null]}
+      - {name: value, data_type: varchar, data_tests: [not_null]}
+
+  - name: mart_headline_facts
+    description: The numbers shown on each node of the page's lineage.
+    columns:
+      - name: node
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [experience, projects, about]
+      - {name: node_position, data_type: integer, data_tests: [not_null]}
+      - {name: position, data_type: integer, data_tests: [not_null]}
+      - {name: value, data_type: varchar, data_tests: [not_null]}
+      - {name: label, data_type: varchar, data_tests: [not_null]}
+
+  - name: mart_experience
+    description: One pane per role.
+    columns:
+      - {name: position, data_type: integer, data_tests: [not_null, unique]}
+      - {name: file, data_type: varchar, data_tests: [not_null, unique]}
+      - {name: role, data_type: varchar, data_tests: [not_null]}
+      - {name: employer, data_type: varchar, data_tests: [not_null]}
+      - {name: span, data_type: varchar, data_tests: [not_null]}
+      - {name: tenure, data_type: varchar, data_tests: [not_null]}
+      - {name: highlight_value, data_type: varchar, data_tests: [not_null]}
+      - {name: highlight_label, data_type: varchar, data_tests: [not_null]}
+
+  - name: mart_projects
+    description: One pane per case study. Metric, stack and last commit may be empty.
+    columns:
+      - {name: position, data_type: integer, data_tests: [not_null, unique]}
+      - {name: file, data_type: varchar, data_tests: [not_null, unique]}
+      - {name: name, data_type: varchar, data_tests: [not_null, unique]}
+      - {name: summary, data_type: varchar, data_tests: [not_null]}
+      - {name: metric_value, data_type: varchar}
+      - {name: metric_label, data_type: varchar}
+      - {name: stack_1, data_type: varchar}
+      - {name: stack_2, data_type: varchar}
+      - {name: stack_3, data_type: varchar}
+      - {name: note, data_type: varchar, data_tests: [not_null]}
+      - {name: link_url, data_type: varchar, data_tests: [not_null]}
+      - {name: last_commit_date, data_type: date}
+
+  - name: mart_skills
+    description: Skill domains with their tools joined into one line.
+    columns:
+      - {name: position, data_type: integer, data_tests: [not_null, unique]}
+      - {name: domain, data_type: varchar, data_tests: [not_null, unique]}
+      - {name: accent, data_type: varchar, data_tests: [not_null]}
+      - {name: tools, data_type: varchar, data_tests: [not_null]}
+      - {name: tool_count, data_type: integer, data_tests: [not_null]}
+
+  - name: mart_certificates
+    description: Certificates grouped by issuer.
+    columns:
+      - {name: issuer_position, data_type: integer, data_tests: [not_null]}
+      - {name: issuer, data_type: varchar, data_tests: [not_null]}
+      - {name: position, data_type: integer, data_tests: [not_null]}
+      - {name: title, data_type: varchar, data_tests: [not_null]}
+      - {name: href, data_type: varchar}
+
+  - name: mart_activity_grid
+    description: Commits per day for the last 28 days, one row per repo plus a row for all activity.
+    columns:
+      - {name: row_position, data_type: integer, data_tests: [not_null]}
+      - {name: label, data_type: varchar, data_tests: [not_null]}
+      - {name: is_total, data_type: boolean, data_tests: [not_null]}
+      - {name: day, data_type: date, data_tests: [not_null]}
+      - {name: commits, data_type: integer, data_tests: [not_null]}
+      - name: level
+        data_type: integer
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4]
+                quote: false
+
+  - name: mart_activity_summary
+    description: The year's contributions, the current streak and the window the grid covers, one row.
+    columns:
+      - {name: contributions_12mo, data_type: integer, data_tests: [not_null]}
+      - {name: current_streak_days, data_type: integer, data_tests: [not_null]}
+      - {name: repos_active_28d, data_type: integer, data_tests: [not_null]}
+      - {name: window_start, data_type: date, data_tests: [not_null]}
+      - {name: window_end, data_type: date, data_tests: [not_null]}
+
+  - name: mart_language_mix
+    description: Primary-language share of repos pushed in the last year; top three and "other".
+    columns:
+      - {name: position, data_type: integer, data_tests: [not_null, unique]}
+      - {name: language, data_type: varchar, data_tests: [not_null, unique]}
+      - {name: pct, data_type: integer, data_tests: [not_null]}

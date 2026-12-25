@@ -1,0 +1,119 @@
+name: profile pipeline
+
+# Rebuilds README.md from data once a day. The page is only replaced when every
+# dbt test and render check passes; a failed run leaves the last good page up.
+#
+# Two jobs, so that nothing fetched from elsewhere ever runs with a token that
+# can write here: `build` reads, runs the pipeline and hands the page over as an
+# artifact; `publish` can write, and does nothing but commit that artifact.
+
+on:
+  schedule:
+    - cron: "30 4 * * *" # every day at 04:30 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - "profile/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/profile-pipeline.yml"
+  pull_request:
+    paths:
+      - "pipeline/**"
+      - "profile/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/profile-pipeline.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ingest, build, render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      tests_passed: ${{ steps.pipeline.outputs.tests_passed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run the tests
+        if: github.event_name == 'pull_request'
+        run: uv run pytest -q
+
+      # Decoration only: if this step fails the pipeline keeps the snake already published.
+      - name: Draw the snake
+        continue-on-error: true
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: build/snake/snake.svg?palette=github-dark
+
+      - name: Run the pipeline
+        id: pipeline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run python -m pipeline.run --snake-raw build/snake/snake.svg
+
+      - name: Hand the page to the publish job
+        uses: actions/upload-artifact@v7
+        with:
+          name: page
+          path: |
+            README.md
+            assets/
+            data/
+          if-no-files-found: error
+          retention-days: 7
+
+  # A pull request only proves the run works; it never commits.
+  publish:
+    name: commit the new page
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Clear the old page
+        run: rm -rf assets data
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: page
+
+      - name: Commit the new page
+        env:
+          TESTS: ${{ needs.build.outputs.tests_passed }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets data
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "pipeline: run $(date -u +%F) · ${TESTS} tests passed"
+          git push

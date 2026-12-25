@@ -1,0 +1,83 @@
+name: profile pipeline
+
+# Rebuilds README.md from data once a day. The page is only replaced when every
+# dbt test and render check passes; a failed run leaves the last good page up.
+
+on:
+  schedule:
+    - cron: "30 4 * * *" # every day at 04:30 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - "profile/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/profile-pipeline.yml"
+  pull_request:
+    paths:
+      - "pipeline/**"
+      - "profile/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/profile-pipeline.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: ingest, build, render, publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run the tests
+        if: github.event_name == 'pull_request'
+        run: uv run pytest -q
+
+      # Decoration only: if this step fails the pipeline keeps the snake already published.
+      - name: Draw the snake
+        continue-on-error: true
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: build/snake/snake.svg?palette=github-dark
+
+      - name: Run the pipeline
+        id: pipeline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run python -m pipeline.run --snake-raw build/snake/snake.svg
+
+      # A pull request only proves the run works; it never commits.
+      - name: Commit the new page
+        if: github.event_name != 'pull_request'
+        env:
+          TESTS: ${{ steps.pipeline.outputs.tests_passed }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets data
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "pipeline: run $(date -u +%F) · ${TESTS} tests passed"
+          git push

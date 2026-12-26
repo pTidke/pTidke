@@ -1,5 +1,5 @@
 position,file,name,summary,metric_value,metric_label,stack_1,stack_2,stack_3,note,link_url,last_commit_date
-1,ragnaroq.sql,RAGnaroq,"An open-source Python package that turns a folder of PDF, Office, web, and data files into cited chunks.","1,072 → 632",lines to check by hand,Python,Tesseract OCR,BM25,PyPI ↗,https://pypi.org/project/ragnaroq/,2026-12-24
+1,ragnaroq.sql,RAGnaroq,"An open-source Python package that turns a folder of PDF, Office, web, and data files into cited chunks.","1,072 → 632",lines to check by hand,Python,Tesseract OCR,BM25,PyPI ↗,https://pypi.org/project/ragnaroq/,2026-12-26
 2,allyvation.sql,Allyvation,"An end-of-day research platform with a screener, company charts, and plain-language explanations.","4,974",listings covered,Python,Airflow,PostgreSQL,private · pre-launch,https://www.prajwaltidke.me,
 3,all_about_tax.sql,All About Tax,An assistant for Indian income tax that answers only from reviewed official sources and cites the passage it used.,evidence only,answers,Next.js,React,Azure OpenAI,live ↗,https://allabouttax.vercel.app/,2026-11-23
 4,medi_vu.sql,Medi-Vu,"A Python pipeline scores all 1,389 California ZIP code areas on six indicators, using road drive times to care.","1,389",ZIP code areas,Python,Pandera,GeoPandas,live ↗,https://medi-vu-deep.vercel.app/,2026-09-08

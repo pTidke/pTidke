@@ -13,16 +13,28 @@
        "url": "https://github.com/pTidke/ragnaroq",
        "isFork": false,
        "isArchived": false,
-       "pushedAt": "2026-12-27T09:13:39Z",
+       "pushedAt": "2026-12-28T10:30:01Z",
        "primaryLanguage": {
         "name": "Python"
        },
        "defaultBranchRef": {
         "target": {
-         "committedDate": "2026-12-27T08:45:49Z",
+         "committedDate": "2026-12-28T09:59:52Z",
          "history": {
-          "totalCount": 23,
+          "totalCount": 26,
           "nodes": [
+           {
+            "committedDate": "2026-12-28T09:59:52Z"
+           },
+           {
+            "committedDate": "2026-12-28T07:58:56Z"
+           },
+           {
+            "committedDate": "2026-12-28T07:42:08Z"
+           },
+           {
+            "committedDate": "2026-12-28T06:19:10Z"
+           },
            {
             "committedDate": "2026-12-27T08:45:49Z"
            },
@@ -88,9 +100,6 @@
            },
            {
             "committedDate": "2026-12-03T21:06:24Z"
-           },
-           {
-            "committedDate": "2026-11-29T18:41:07Z"
            }
           ]
          }
@@ -102,13 +111,13 @@
        "url": "https://github.com/pTidke/pTidke",
        "isFork": false,
        "isArchived": false,
-       "pushedAt": "2026-12-26T11:14:56Z",
+       "pushedAt": "2026-12-27T11:24:10Z",
        "primaryLanguage": {
         "name": "Python"
        },
        "defaultBranchRef": {
         "target": {
-         "committedDate": "2026-12-26T11:14:55Z",
+         "committedDate": "2026-12-27T11:24:09Z",
          "history": {
           "totalCount": 15,
           "nodes": [

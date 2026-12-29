@@ -1,5 +1,4 @@
 row_position,label,is_total,day,commits,level
-1,ragnaroq,false,2026-12-01,0,0
 1,ragnaroq,false,2026-12-02,0,0
 1,ragnaroq,false,2026-12-03,1,1
 1,ragnaroq,false,2026-12-04,1,1
@@ -26,8 +25,8 @@ row_position,label,is_total,day,commits,level
 1,ragnaroq,false,2026-12-25,9,4
 1,ragnaroq,false,2026-12-26,2,2
 1,ragnaroq,false,2026-12-27,1,1
-1,ragnaroq,false,2026-12-28,4,3
-2,pTidke,false,2026-12-01,0,0
+1,ragnaroq,false,2026-12-28,6,3
+1,ragnaroq,false,2026-12-29,2,2
 2,pTidke,false,2026-12-02,0,0
 2,pTidke,false,2026-12-03,0,0
 2,pTidke,false,2026-12-04,0,0
@@ -55,7 +54,7 @@ row_position,label,is_total,day,commits,level
 2,pTidke,false,2026-12-26,0,0
 2,pTidke,false,2026-12-27,0,0
 2,pTidke,false,2026-12-28,0,0
-3,portfolio-pnt,false,2026-12-01,0,0
+2,pTidke,false,2026-12-29,0,0
 3,portfolio-pnt,false,2026-12-02,0,0
 3,portfolio-pnt,false,2026-12-03,0,0
 3,portfolio-pnt,false,2026-12-04,0,0
@@ -83,7 +82,7 @@ row_position,label,is_total,day,commits,level
 3,portfolio-pnt,false,2026-12-26,0,0
 3,portfolio-pnt,false,2026-12-27,0,0
 3,portfolio-pnt,false,2026-12-28,0,0
-4,iconnect-calls-releases,false,2026-12-01,0,0
+3,portfolio-pnt,false,2026-12-29,0,0
 4,iconnect-calls-releases,false,2026-12-02,0,0
 4,iconnect-calls-releases,false,2026-12-03,0,0
 4,iconnect-calls-releases,false,2026-12-04,0,0
@@ -111,7 +110,7 @@ row_position,label,is_total,day,commits,level
 4,iconnect-calls-releases,false,2026-12-26,0,0
 4,iconnect-calls-releases,false,2026-12-27,0,0
 4,iconnect-calls-releases,false,2026-12-28,0,0
-5,all activity,true,2026-12-01,0,0
+4,iconnect-calls-releases,false,2026-12-29,0,0
 5,all activity,true,2026-12-02,0,0
 5,all activity,true,2026-12-03,8,4
 5,all activity,true,2026-12-04,3,2
@@ -138,4 +137,5 @@ row_position,label,is_total,day,commits,level
 5,all activity,true,2026-12-25,34,4
 5,all activity,true,2026-12-26,17,4
 5,all activity,true,2026-12-27,33,4
-5,all activity,true,2026-12-28,13,4
+5,all activity,true,2026-12-28,25,4
+5,all activity,true,2026-12-29,4,3

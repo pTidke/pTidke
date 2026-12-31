@@ -9,6 +9,71 @@
      },
      "nodes": [
       {
+       "name": "pTidke",
+       "url": "https://github.com/pTidke/pTidke",
+       "isFork": false,
+       "isArchived": false,
+       "pushedAt": "2026-12-30T12:11:52Z",
+       "primaryLanguage": {
+        "name": "Python"
+       },
+       "defaultBranchRef": {
+        "target": {
+         "committedDate": "2026-12-30T12:11:51Z",
+         "history": {
+          "totalCount": 15,
+          "nodes": [
+           {
+            "committedDate": "2026-12-25T04:44:05Z"
+           },
+           {
+            "committedDate": "2026-12-25T04:39:44Z"
+           },
+           {
+            "committedDate": "2026-12-25T04:29:40Z"
+           },
+           {
+            "committedDate": "2026-12-25T04:28:23Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:47:48Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:44:38Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:44:21Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:41:10Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:38:16Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:36:21Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:24:34Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:15:03Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:13:42Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:12:38Z"
+           },
+           {
+            "committedDate": "2026-12-25T02:10:46Z"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
        "name": "ragnaroq",
        "url": "https://github.com/pTidke/ragnaroq",
        "isFork": false,
@@ -118,71 +183,6 @@
            },
            {
             "committedDate": "2026-12-03T21:06:24Z"
-           }
-          ]
-         }
-        }
-       }
-      },
-      {
-       "name": "pTidke",
-       "url": "https://github.com/pTidke/pTidke",
-       "isFork": false,
-       "isArchived": false,
-       "pushedAt": "2026-12-29T12:58:48Z",
-       "primaryLanguage": {
-        "name": "Python"
-       },
-       "defaultBranchRef": {
-        "target": {
-         "committedDate": "2026-12-29T12:58:47Z",
-         "history": {
-          "totalCount": 15,
-          "nodes": [
-           {
-            "committedDate": "2026-12-25T04:44:05Z"
-           },
-           {
-            "committedDate": "2026-12-25T04:39:44Z"
-           },
-           {
-            "committedDate": "2026-12-25T04:29:40Z"
-           },
-           {
-            "committedDate": "2026-12-25T04:28:23Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:47:48Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:44:38Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:44:21Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:41:10Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:38:16Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:36:21Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:24:34Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:15:03Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:13:42Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:12:38Z"
-           },
-           {
-            "committedDate": "2026-12-25T02:10:46Z"
            }
           ]
          }
